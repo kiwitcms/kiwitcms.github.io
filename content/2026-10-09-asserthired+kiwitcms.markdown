@@ -20,8 +20,8 @@ It was built by Aston Cook - a Senior QA Automation Engineer with more than ten 
 test automation who’s run more than 50 QA interviews as the person making the hiring decision.
 
 > AssertHired grew out of my own interview prep for loops at Amazon, Microsoft and Google.
-> Every time, the material was either too generic or too shallow. Nothing gave me realistic 
-> practice with the questions QA interviewers actually ask, graded by someone who has sat on 
+> Every time, the material was either too generic or too shallow. Nothing gave me realistic
+> practice with the questions QA interviewers actually ask, graded by someone who has sat on
 > both sides of the table. So I built it.
 
 

@@ -64,14 +64,14 @@ The backup and restore instructions shown above operate on all tenants together!
 If you want to [drop and] restore an individual tenant then use the commands:
 
     docker exec -it kiwi_db psql --dbname=kiwi
-    
+
     kiwi=> DROP SCHEMA $tenant_name CASCADE;
     ....
     DROP SCHEMA
     kiwi=> CREATE SCHEMA $tenant_name;
     CREATE SCHEMA
     kiwi=>Ctrl+D
-    
+
     cat backup.bak | docker exec -i kiwi_db pg_restore -U <username> --dbname=kiwi -v --schema $tenant_name
 
 

@@ -113,7 +113,7 @@ API
 
   - change input parameter ``product_id`` to ``product`` - type int
   - change result field ``product_id`` to ``product`` - type int
-- Method ``Tag.filter()`` now returns additional fields: 
+- Method ``Tag.filter()`` now returns additional fields:
   ``bugs``, ``case``, ``plan`` and ``run`` which causes existing queries to
   return similar records attached to different parent objects. Consumers of these
   results should be updated
@@ -179,7 +179,7 @@ API
   - change result field ``priority_id`` to ``priority`` - type int
   - change result field ``reviewer_id`` to ``reviewer`` - type int
   - remove result fields ``component``, ``plan``, ``tag``
-- Method ``TestCase.filter()`` adds result fields ``case_status__name``, 
+- Method ``TestCase.filter()`` adds result fields ``case_status__name``,
   ``category__name``, ``priority__value``, ``author__username``,
   ``default_tester__username`` and ``reviewer__username``
 - Methods ``TestRun.get_cases()`` and ``TestPlan.add_case()`` change

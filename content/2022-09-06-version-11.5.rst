@@ -18,7 +18,7 @@ You can explore everything at
 
 
     Supported upgrade paths::
-    
+
         5.3   (or older) -> 5.3.1
         5.3.1 (or newer) -> 6.0.1
         6.0.1            -> 6.1
@@ -28,7 +28,7 @@ You can explore everything at
 ---
 
     Upstream container images (x86_64)::
-    
+
         pub.kiwitcms.eu/kiwitcms/kiwitcms   latest  66c51b64e0a6    608MB
 
 **IMPORTANT:** version tagged and multi-arch

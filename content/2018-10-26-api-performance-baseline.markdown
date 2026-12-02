@@ -27,25 +27,25 @@ SQLite database I got:
 
     :::
     $ time python perf-script
-    
+
     real    2m6.450s
     user    0m1.069s
     sys     0m0.331s
-    
+
     $ time python perf-script
-    
+
     real    2m7.472s
     user    0m1.057s
     sys     0m0.342s
-    
+
     $ time python perf-script
-    
+
     real    2m9.368s
     user    0m1.072s
     sys     0m0.351s
-    
+
     $ time python perf-script
-    
+
     real    2m9.197s
     user    0m1.050s
     sys     0m0.353s
@@ -61,25 +61,25 @@ connection and a pretty standard home-speed Internet connection. Times are:
 
     :::
     $ time python perf-script
-    
+
     real    2m18.983s
     user    0m1.175s
     sys     0m0.095s
-    
+
     $ time python perf-script
-    
+
     real    2m25.937s
     user    0m1.156s
     sys     0m0.108s
 
     $ time python perf-script
-    
+
     real    2m24.120s
     user    0m1.102s
     sys     0m0.098s
-    
+
     $ time python perf-script
-    
+
     real    2m21.521s
     user    0m1.154s
     sys     0m0.091s

@@ -57,7 +57,7 @@ Changes since KiwiTCMS 3.44
 project by Petr Splichal and other contributors! We've decided to fork their
 code base into Kiwi's repository and continue further development in a central
 place. This makes it easier testing the API server and client together and
-allows us to move more rapidly! 
+allows us to move more rapidly!
 
 As of now there isn't a lot of documentation
 and examples on how to use the API client but we are looking to improve this.

@@ -26,14 +26,14 @@ Each file looks like this:
         # models.py contains DB schema for your new table
         from django.db import models
         from django.conf import settings
-        
+
         class ApiCallLog(models.Model):
             executed_at = models.DateTimeField(auto_now_add=True)
             user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
                                      on_delete=models.CASCADE)
             method = models.CharField(max_length=255)
             args = models.TextField(blank=True)
-        
+
             def __str__(self):
                 return "%s: %s" % (self.user, self.method)
 
@@ -42,12 +42,12 @@ Then
     :::python
         # handlers.py overrides the RPC handlers coming from django-modernrpc
         from modernrpc import handlers
-        
+
         from django.conf import settings
         from django.contrib.auth import get_user_model
-        
+
         from .models import ApiCallLog
-        
+
         def log_call(request, method_name, args):
             """ Log an RPC call to the database or stdout in DEBUG mode. """
             request_user = request.user
@@ -56,10 +56,10 @@ Then
                 request_user, _ = get_user_model().objects.get_or_create(
                     username='Anonymous',
                     is_active=False)
-        
+
             if method_name is None:
                 method_name = '--- method_name missing ---'
-        
+
             if settings.DEBUG:
                 print('API call:: user: {0}, method: {1}, args: {2}'.format(
                     request_user,
@@ -70,21 +70,21 @@ Then
                     user=request_user,
                     method=method_name,
                     args=str(args))
-        
+
         class XMLRPCHandler(handlers.XMLRPCHandler):
             def process_request(self):
                 encoding = self.request.encoding or 'utf-8'
                 data = self.request.body.decode(encoding)
                 params, method_name = self.loads(data)
-        
+
                 log_call(self.request, method_name, params)
                 return super().process_request()
-        
+
         class JSONRPCHandler(handlers.JSONRPCHandler):
             def process_single_request(self, payload):
                 method_name = payload.get('method', None)
                 params = payload.get('params')
-        
+
                 log_call(self.request, method_name, params)
                 return super().process_single_request(payload)
 
@@ -100,11 +100,11 @@ Kiwi TCMS defaults:
     :::python
         # local_settings.py
         from django.conf import settings
-        
+
         settings.INSTALLED_APPS += [
             'api_logging',
         ]
-        
+
         MODERNRPC_HANDLERS = ['api_logging.handlers.XMLRPCHandler',
                               'api_logging.handlers.JSONRPCHandler']
 
@@ -113,7 +113,7 @@ Then place everything in `Dockerfile` like so:
 
     :::
         FROM pub.kiwitcms.eu/kiwitcms/kiwitcms
-        
+
         COPY ./api_logging/ /venv/lib64/python3.6/site-packages/api_logging/
         COPY local_settings.py /venv/lib64/python3.6/site-packages/tcms/settings/
 

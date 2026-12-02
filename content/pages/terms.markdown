@@ -32,7 +32,7 @@ For the purposes of these Terms of Service:
 - __Feedback__ means feedback, innovations or suggestions sent by You regarding the attributes, performance or features of our Service.
 - __Service__ refers to the Website.
 - __Subscriptions__ refer to the services or access to the Service offered on a subscription basis by the Company to You.
-- __Terms of Service__ (also referred as "Terms") mean these Terms of Service that form the entire agreement between You and the Company regarding the use of the Service. 
+- __Terms of Service__ (also referred as "Terms") mean these Terms of Service that form the entire agreement between You and the Company regarding the use of the Service.
 - __Third-party Social Media Service__ means any services or content (including data, information, products or services) provided by a third-party that may be displayed, included or made available by the Service.
 - __Website__ refers to Kiwi TCMS, accessible under `https://*.tenant.kiwitcms.org`
 - __You__ means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.

@@ -114,7 +114,7 @@ Then import the new `ExtendedBugTracker` class inside
     --- a/tcms/issuetracker/types.py
     +++ b/tcms/issuetracker/types.py
     @@ -17,6 +17,9 @@ from django.conf import settings
-     
+
      from tcms.issuetracker.base import IssueTrackerType
      from tcms.issuetracker.kiwitcms import KiwiTCMS  # noqa
     +from tcms.issuetracker.kiwitcms import ExtendedBugTracker
