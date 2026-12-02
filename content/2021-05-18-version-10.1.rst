@@ -59,11 +59,11 @@ Improvements & security updates
 - Upgrade python-gitlab from 2.6.0 to 2.7.1
 - Upgrade node_modules/html5sortable from 0.10.0 to 0.11.1
 - Upgrade node_modules/marked from 2.0.1 to 2.0.3
-- Time-stamp fields added to all TestRun pages. Closes 
+- Time-stamp fields added to all TestRun pages. Closes
   `Issue #1928 <https://github.com/kiwitcms/kiwitcms/issues/1928>`_ (Andreea Moraru)
 - Don't set ``TestRun.start_date`` automatically. Fixes
   `Issue #2323 <https://github.com/kiwitcms/kiwitcms/issues/2323>`_ (Andreea Moraru)
-- Web based database initialization for new installations. Closes 
+- Web based database initialization for new installations. Closes
   `Issue #1698 <https://github.com/kiwitcms/kiwitcms/issues/1698>`_ (Ivajlo Karabojkov)
 - Automatically active the first registered user via web UI
 - Rearrange layout of before and after fields on search pages
@@ -104,9 +104,9 @@ API
 
   - ``product_version`` -> ``plan__product_version``
   - ``product_version__value`` -> ``plan__product_version__value``
-  
+
   .. warning::
-  
+
       You will need to adjust your API scripts if using these fields!
 
 - Method ``Component.filter()`` will return only distinct results

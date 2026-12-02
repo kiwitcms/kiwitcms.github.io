@@ -89,7 +89,7 @@ Feature: Individual or team performance telemetry
 -------------------------------------------------
 
 As a manager I want to know what the work-load/performance of individual teams and
-engineers is. I can use this information either for performance review or for 
+engineers is. I can use this information either for performance review or for
 capacity planning of future work.
 
 <img src="/images/telemetry/performance_indicator.png" alt="Individual/team performance" style="float: none">

@@ -67,7 +67,7 @@ And since we do boot firmware and manageability firmware solutions, we have to t
 early revision hardware, which is unstable. This makes test automation challenging.
 And even for automation, we have to rely on hardware tooling like IP controlled AC power strips,
 firmware programming devices and single board computers like Raspberry Pi for controlling various
-aspects of the system under test. We also support multiple hardware architectures, 
+aspects of the system under test. We also support multiple hardware architectures,
 which increases the breadth of what we need to test.
 
 

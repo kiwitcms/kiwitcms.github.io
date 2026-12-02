@@ -68,37 +68,37 @@ Behavior Specification
         THEN: the plugin will log an info message, read the file and
         THEN: configure TCMS_API_URL, TCMS_USERNAME, TCMS_PASSWORD
               variables with the respective values
-        
-        
+
+
         SUMMARY: Will use ENVIRONMENT if configuration file doesn't exist
         GIVEN: the file ~/.tcms.conf does not exists
         WHEN: plugin initializes
         THEN: the plugin will read configuration from environment and configure
               the following variables/class members:
               TCMS_API_URL, TCMS_USERNAME and TCMS_PASSWORD
-        
-        
+
+
         SUMMARY: Will exit if TCMS_API_URL not configured
         GIVEN: TCMS_API_URL variable is empty
         WHEN: plugin initializes
         THEN: log a warning message and exit
         AND: depending on the test runner framework set exist status 1
-        
-        
+
+
         SUMMARY: Will exit if TCMS_USERNAME not configured
         GIVEN: TCMS_USERNAME is empty
         WHEN: plugin initializes
         THEN: log a warning message and exit
         AND: depending on the test runner framework set exist status 1
-        
-        
+
+
         SUMMARY: Will exit if TCMS_PASSWORD not configured
         GIVEN: TCMS_PASSWORD is empty
         WHEN: plugin initializes
         THEN: log a warning message and exit
         AND: depending on the test runner framework set exist status 1
-        
-        
+
+
         SUMMARY: Will re-use existing TestPlan if configured
         GIVEN: TCMS_RUN_ID environment variable is not empty
         WHEN: plugin initializes
@@ -106,8 +106,8 @@ Behavior Specification
                going to add test execution results
         AND: Current_TestPlan document in which the plugin will
                search for test cases becomes Current_TestRun.plan
-        
-        
+
+
         SUMMARY: Will create new TestPlan & TestRun if TCMS_RUN_ID not configured
         GIVEN: TCMS_RUN_ID environment variable is empty
         THEN: plugin will create a new TestPlan in Kiwi TCMS with attributes:
@@ -126,7 +126,7 @@ Behavior Specification
         Environment variables are specified in:
         https://docs.travis-ci.com/user/environment-variables#default-environment-variables
         https://wiki.jenkins.io/display/JENKINS/Building+a+software+project#Buildingasoftwareproject-belowJenkinsSetEnvironmentVariables
-        
+
         SUMMARY: Will not create duplicate Product, Version & Build if they already exist
         GIVEN: TCMS_RUN_ID is not configured
         AND: %(product) exists
@@ -135,8 +135,8 @@ Behavior Specification
         WHEN: plugin tries to auto-create TestPlan and TestRun
         THEN: plugin will re-use %(product), %(version) and %(build) from the database
         AND: not try to auto-create them
-        
-        
+
+
         SUMMARY: Will auto-create Product, Version & Build if they don't exist
         GIVEN: TCMS_RUN_ID is not configured
         AND: %(product) doesn't exist
@@ -144,8 +144,8 @@ Behavior Specification
         AND: %(build) doesn't exist
         WHEN: plugin tries to auto-create TestPlan and TestRun
         THEN: %(product), %(version) and %(build) be created automatically
-        
-        
+
+
         SUMMARY: Unit test names are added to TestPlan
         GIVEN: we have good plugin configuration
         WHEN: plugin loops over unit tests emitted by the test runner
@@ -153,8 +153,8 @@ Behavior Specification
         AND: if test case doesn't exist in Current_TestPlan
         THEN: it will be added to Current_TestPlan
         hint: it is probably best to process all unit test results at the end!
-        
-        
+
+
         SUMMARY: Unit test names are added to TestRun
         GIVEN: we have good plugin configuration
         WHEN: plugin loops over unit tests emitted by the test runner
@@ -164,8 +164,8 @@ Behavior Specification
         AND: if such TestCaseRun doesn't exist in Current_TestRun
         THEN: it will be added to Current_TestRun
         hint: it is probably best to process all unit test results at the end!
-        
-        
+
+
         SUMMARY: Current_TestRun is updated with unit test results
         GIVEN: we have good plugin configuration
         WHEN: plugin loops over unit tests emitted by the test runner

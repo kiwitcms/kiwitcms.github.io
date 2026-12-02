@@ -83,7 +83,7 @@ Changes since Kiwi TCMS 3.50
 - Remove `TestCase.check_case_status`, use `TestCaseStatus.filter`
 - Remove `TestCase.check_priority`, use `Priority.filter`
 - Update signature for `TestCase.create`, no longer accepts `plan`,
-  `component` and `bug` dict attributes. Instead use 
+  `component` and `bug` dict attributes. Instead use
   `TestPlan.add_case`, `TestCase.add_component` and `Bug.create`
 - Remove `TestCase.detach_bug`, use `Bug.remove`
 - Remove `TestCase.filter_count`

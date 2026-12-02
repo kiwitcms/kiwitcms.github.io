@@ -14,7 +14,7 @@ email text looks like this:
 
         Welcome {{ user }},
         thank you for signing up for an {{ site_domain }} account!
-        
+
         To activate your account, click this link:
         {{ confirm_url }}
 
@@ -26,15 +26,15 @@ runs a custom Docker image based on
 
         Welcome {{ user }},
         thank you for signing up for our Kiwi TCMS demo!
-        
+
         To activate your account, click this link:
         {{ confirm_url }}
-        
+
         GDPR no longer allows us to automatically subscribe you to
         our newsletter. If you wish to keep in touch and receive emails
         with news and updates around Kiwi TCMS please subscribe at:
         https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&id=c970a37581
-        
+
         --
         Happy testing!
         The Kiwi TCMS team
@@ -50,7 +50,7 @@ Next you want to make this file available inside your docker image so your `Dock
 should look like this:
 
         FROM pub.kiwitcms.eu/kiwitcms/kiwitcms
-        
+
         COPY ./templates.d/ /venv/lib64/python3.6/site-packages/tcms/overridden_templates/
         COPY local_settings.py /venv/lib64/python3.6/site-packages/tcms/settings/
 
@@ -58,7 +58,7 @@ where `local_settings.py` contains
 
         import os
         from django.conf import settings
-        
+
         settings.TEMPLATES[0]['DIRS'].insert(0, os.path.join(settings.TCMS_ROOT_PATH, 'overridden_templates'))
 
 

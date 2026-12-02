@@ -152,7 +152,7 @@ Kiwi TCMS MCP on the command line it will look something like this:
 ```bash
 $ openclaw mcp add kiwitcms --transport streamable-http --url https://tcms.tenant.kiwitcms.org/mcp/ --auth oauth
 │
-◇  
+◇
 
 OpenClaw 2026.10.4 (383c124) — Your second brain, except this one actually remembers where you left things.
 
@@ -164,7 +164,7 @@ Run openclaw mcp login kiwitcms to authorize this MCP server.
 ```bash
 $ openclaw mcp login kiwitcms
 │
-◇  
+◇
 
 OpenClaw 2026.10.4 (383c124) — I'm not magic—I'm just extremely persistent with retries and coping strategies.
 

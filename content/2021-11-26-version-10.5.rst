@@ -21,7 +21,7 @@ You can explore everything at
 
 
     Supported upgrade paths::
-    
+
         5.3   (or older) -> 5.3.1
         5.3.1 (or newer) -> 6.0.1
         6.0.1            -> 6.1
@@ -31,7 +31,7 @@ You can explore everything at
 ---
 
     Container images::
-    
+
         pub.kiwitcms.eu/kiwitcms/kiwitcms       latest  0574b19b5d66    583 MB
         pub.kiwitcms.eu/kiwitcms/kiwitcms       6.2     7870085ad415    957 MB
         pub.kiwitcms.eu/kiwitcms/kiwitcms       6.1.1   49fa42ddfe4d    955 MB
@@ -204,7 +204,7 @@ Kiwi TCMS Enterprise v10.5-mt
 
 
     Private images::
-    
+
         hub.kiwitcms.eu/kiwitcms/enterprise         10.5-mt         3e597c91d057   804 MB
         hub.kiwitcms.eu/kiwitcms/version            10.5            0574b19b5d66   583 MB
 
