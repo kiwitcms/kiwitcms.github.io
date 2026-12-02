@@ -117,4 +117,3 @@ Plans to remove deprecated functionality
 to select a product version different than the one selected in the Test Plan.
 Test runs should only be able to select product builds (after
 `Issue #246 <https://github.com/kiwitcms/kiwitcms/issues/246>`_ is fixed).
-
