@@ -464,7 +464,7 @@ older releases due to the massive ammount of changes in the RPC layer.</p>
 <li>Remove <code>TestCase.check_case_status</code>, use <code>TestCaseStatus.filter</code></li>
 <li>Remove <code>TestCase.check_priority</code>, use <code>Priority.filter</code></li>
 <li>Update signature for <code>TestCase.create</code>, no longer accepts <code>plan</code>,
-  <code>component</code> and <code>bug</code> dict attributes. Instead use 
+  <code>component</code> and <code>bug</code> dict attributes. Instead use
   <code>TestPlan.add_case</code>, <code>TestCase.add_component</code> and <code>Bug.create</code></li>
 <li>Remove <code>TestCase.detach_bug</code>, use <code>Bug.remove</code></li>
 <li>Remove <code>TestCase.filter_count</code></li>
@@ -877,7 +877,7 @@ a Python API client library, many bug-fixes and updated documentation.</p>
 project by Petr Splichal and other contributors! We've decided to fork their
 code base into Kiwi's repository and continue further development in a central
 place. This makes it easier testing the API server and client together and
-allows us to move more rapidly! </p>
+allows us to move more rapidly!</p>
 <p>As of now there isn't a lot of documentation
 and examples on how to use the API client but we are looking to improve this.
 Additional documentation and examples will be published in the project's
