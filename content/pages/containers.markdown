@@ -40,6 +40,8 @@ Image versions
 
 Changelog information can be found under the [releases]({tag}releases) tag in our blog!
 
+    hub.kiwitcms.eu/kiwitcms/version            17.4 (aarch64)          7953b10c9ed6    10 Dec 2026     1.11GB
+    hub.kiwitcms.eu/kiwitcms/version            17.4 (x86_64)           392ab0b01f8b    10 Dec 2026     1.11GB
     hub.kiwitcms.eu/kiwitcms/version            17.3 (aarch64)          eecde758d5bd    24 Nov 2026     1.1GB
     hub.kiwitcms.eu/kiwitcms/version            17.3 (x86_64)           5f4454974590    24 Nov 2026     1.09GB
     hub.kiwitcms.eu/kiwitcms/version            17.2 (aarch64)          51fa39433fca    17 Nov 2026     1.15GB
@@ -169,6 +171,8 @@ Changelog information can be found under the [releases]({tag}releases) tag in ou
     hub.kiwitcms.eu/kiwitcms/version            6.0                     44787161a4d1    04 Oct 2018     1.1GB
     hub.kiwitcms.eu/kiwitcms/version            5.3.1                   a420465852be    04 Sep 2018     977MB
     =========================================================================================================
+    hub.kiwitcms.eu/kiwitcms/enterprise         17.4-mt (aarch64)       12864be5e88a    10 Dec 2026     1.58GB
+    hub.kiwitcms.eu/kiwitcms/enterprise         17.4-mt (x86_64)        c27a9428ca15    10 Dec 2026     1.58GB
     hub.kiwitcms.eu/kiwitcms/enterprise         17.3-mt (aarch64)       5914859720d1    24 Nov 2026     1.57GB
     hub.kiwitcms.eu/kiwitcms/enterprise         17.3-mt (x86_64)        85975cd219c5    24 Nov 2026     1.56GB
     hub.kiwitcms.eu/kiwitcms/enterprise         17.2-mt (aarch64)       ae347a0f7efd    17 Nov 2026     1.63GB
