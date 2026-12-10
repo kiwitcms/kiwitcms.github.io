@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">Token authentication for XML-RPC</title>
+<desc id="desc">Create an API token via MORE - API Help - Create Token in Kiwi TCMS and use it with tcms-api</desc>
+
+<rect x="0" y="0" width="1200" height="630" fill="#F8F8F8"/>
+
+<!-- background accents, same set as features/api-help -->
+<polygon points="1200,630 1200,455 1030,630" fill="#357E27"/>
+<line x1="1141.2" y1="41.2" x2="1162.8" y2="62.8" stroke="#CE0000" stroke-width="7.8" stroke-linecap="round" opacity="0.85"/>
+<line x1="1141.2" y1="62.8" x2="1162.8" y2="41.2" stroke="#CE0000" stroke-width="7.8" stroke-linecap="round" opacity="0.85"/>
+<rect x="1151.8" y="166.8" width="16.3" height="16.3" fill="none" stroke="#6E7B70" stroke-width="4.8" opacity="0.75"/>
+<rect x="632.5" y="52.5" width="15.0" height="15.0" fill="none" stroke="#9AA79B" stroke-width="4.4" opacity="0.5"/>
+<polyline points="606.9,501.4 614.6,509.1 628.0,491.8" fill="none" stroke="#B9C6BA" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+<line x1="24.6" y1="240.6" x2="43.4" y2="259.4" stroke="#CE0000" stroke-width="6.8" stroke-linecap="round" opacity="0.6"/>
+<line x1="24.6" y1="259.4" x2="43.4" y2="240.6" stroke="#CE0000" stroke-width="6.8" stroke-linecap="round" opacity="0.6"/>
+<polyline points="13.1,561.6 21.4,569.9 36.0,551.2" fill="none" stroke="#9AA79B" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+<line x1="111.4" y1="595.4" x2="128.6" y2="612.6" stroke="#CE0000" stroke-width="6.2" stroke-linecap="round" opacity="0.55"/>
+<line x1="111.4" y1="612.6" x2="128.6" y2="595.4" stroke="#CE0000" stroke-width="6.2" stroke-linecap="round" opacity="0.55"/>
+<rect x="1152.5" y="492.5" width="15.0" height="15.0" fill="none" stroke="#6E7B70" stroke-width="4.4" opacity="0.55"/>
+
+<!-- LEFT: headline -->
+<text x="90" y="144" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">Token</text>
+<text x="90" y="250" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">authentication</text>
+<text x="90" y="356" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">for XML-RPC</text>
+<text x="90" y="476" font-family="Rubik" font-size="28" fill="#357E27">with <tspan font-weight="800">tcms-api 17.3</tspan> &amp;</text>
+<text x="90" y="512" font-family="Rubik" font-size="28" fill="#357E27"><tspan font-weight="800">Kiwi TCMS Enterprise 17.4-mt</tspan></text>
+
+<!-- RIGHT: create token card -->
+<rect x="666" y="104" width="460" height="200" rx="16" fill="#E4EDE6" opacity="0.55"/>
+<rect x="660" y="96" width="460" height="200" rx="16" fill="#FFFFFF" stroke="#C6DCCB" stroke-width="2"/>
+<path d="M660 112 a16 16 0 0 1 16 -16 h428 a16 16 0 0 1 16 16 v26 h-460 z" fill="#EAF3EC"/>
+<text x="684" y="124" font-family="Rubik" font-weight="700" font-size="15" fill="#1B3D32">MORE → API Help → Create Token</text>
+
+<text x="684" y="168" font-family="Rubik" font-size="15" fill="#6E7B70">Name</text>
+<rect x="762" y="148" width="172" height="30" rx="5" fill="#FFFFFF" stroke="#C6DCCB" stroke-width="1.5"/>
+<text x="774" y="168" font-family="DejaVu Sans Mono" font-size="14" fill="#1B3D32">ci-integration</text>
+
+<text x="684" y="212" font-family="Rubik" font-size="15" fill="#6E7B70">Validity</text>
+<rect x="762" y="192" width="172" height="30" rx="5" fill="#FFFFFF" stroke="#C6DCCB" stroke-width="1.5"/>
+<text x="774" y="212" font-family="DejaVu Sans Mono" font-size="14" fill="#1B3D32">7 days</text>
+<polyline points="912,203 917,209 922,203" fill="none" stroke="#6E7B70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="950" y="212" font-family="Rubik" font-size="13" fill="#6E7B70">30 · 60 · 90 · 180 days</text>
+
+<rect x="762" y="240" width="90" height="34" rx="6" fill="#357E27"/>
+<text x="807" y="262" font-family="Rubik" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="middle">Save</text>
+
+<!-- arrow: token -> config -->
+<line x1="890" y1="304" x2="890" y2="340" stroke="#9AA79B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="882,336 898,336 890,350" fill="#9AA79B"/>
+
+<!-- RIGHT: tcms-api config card -->
+<rect x="666" y="366" width="460" height="160" rx="16" fill="#E4EDE6" opacity="0.55"/>
+<rect x="660" y="358" width="460" height="160" rx="16" fill="#FFFFFF" stroke="#C6DCCB" stroke-width="2"/>
+<path d="M660 374 a16 16 0 0 1 16 -16 h428 a16 16 0 0 1 16 16 v26 h-460 z" fill="#1B3D32"/>
+<circle cx="684" cy="379" r="5" fill="#357E27"/>
+<text x="700" y="385" font-family="DejaVu Sans Mono" font-size="14" fill="#FFFFFF">~/.tcms.conf</text>
+<text x="1096" y="385" font-family="DejaVu Sans Mono" font-size="13" fill="#B9C6BA" text-anchor="end">tcms-api</text>
+
+<g font-family="DejaVu Sans Mono" font-size="15" fill="#1B3D32">
+  <text x="684" y="436" fill="#6E7B70">[tcms]</text>
+  <text x="684" y="466">url = https://&lt;kiwitcms-host&gt;/xml-rpc/</text>
+  <text x="684" y="496" fill="#357E27">token = &lt;your-token&gt;</text>
+</g>
+</svg>
