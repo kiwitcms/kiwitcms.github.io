@@ -1,5 +1,182 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Kiwi TCMS</title><link href="/" rel="alternate"/><link href="/feeds/all.atom.xml" rel="self"/><id>/</id><updated>2026-12-02T20:00:00+02:00</updated><entry><title>Who is using Kiwi TCMS in Nov 2026</title><link href="/blog/kiwi-tcms-team/2026/12/02/who-is-using-kiwi-tcms-in-nov-2026/" rel="alternate"/><published>2026-12-02T20:00:00+02:00</published><updated>2026-12-02T20:00:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-02:/blog/kiwi-tcms-team/2026/12/02/who-is-using-kiwi-tcms-in-nov-2026/</id><summary type="html">&lt;p&gt;&lt;img alt="2026 banner" src="/images/analytics/2026/banner+nov2026.png" title="Nov 2026 - new instances"&gt;&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Kiwi TCMS</title><link href="/" rel="alternate"/><link href="/feeds/all.atom.xml" rel="self"/><id>/</id><updated>2026-12-10T12:40:00+02:00</updated><entry><title>Kiwi TCMS 17.4</title><link href="/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/" rel="alternate"/><published>2026-12-10T12:40:00+02:00</published><updated>2026-12-10T12:40:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-10:/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/</id><summary type="html">&lt;p&gt;Dear testers, we're happy to announce Kiwi TCMS version 17.4!&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is a minor version release which includes security related updates,
+improvements, API changes and internal refactoring.&lt;/p&gt;
+&lt;p&gt;You can explore everything at
+&lt;a class="reference external" href="https://public.tenant.kiwitcms.org/"&gt;https://public.tenant.kiwitcms.org&lt;/a&gt;!&lt;/p&gt;
+&lt;p&gt;---&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Public container image (x86_64):&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+pub.kiwitcms.eu/kiwitcms/kiwitcms   latest  05505f4c0f14 …&lt;/pre&gt;&lt;/blockquote&gt;</summary><content type="html">&lt;p&gt;Dear testers, we're happy to announce Kiwi TCMS version 17.4!&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is a minor version release which includes security related updates,
+improvements, API changes and internal refactoring.&lt;/p&gt;
+&lt;p&gt;You can explore everything at
+&lt;a class="reference external" href="https://public.tenant.kiwitcms.org/"&gt;https://public.tenant.kiwitcms.org&lt;/a&gt;!&lt;/p&gt;
+&lt;p&gt;---&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Public container image (x86_64):&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+pub.kiwitcms.eu/kiwitcms/kiwitcms   latest  05505f4c0f14   1.22GB
+&lt;/pre&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt; version tagged and multi-arch
+&lt;a class="reference external" href="/containers/"&gt;container images&lt;/a&gt; are available only to
+&lt;a class="reference external" href="/#subscriptions"&gt;subscribers&lt;/a&gt;!&lt;/p&gt;
+&lt;div class="section" id="changes-since-kiwi-tcms-17-3"&gt;
+&lt;h2&gt;Changes since Kiwi TCMS 17.3&lt;/h2&gt;
+&lt;div class="section" id="security"&gt;
+&lt;h3&gt;Security&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Update Django from 6.1.3 to 6.1.4&lt;/li&gt;
+&lt;li&gt;Update python-gitlab from 8.6.0 to 9.0.1&lt;/li&gt;
+&lt;li&gt;Abort &lt;tt class="docutils literal"&gt;initial_setup&lt;/tt&gt; when &lt;tt class="docutils literal"&gt;settings.SECRET_KEY&lt;/tt&gt; has a weak value&lt;/li&gt;
+&lt;li&gt;&lt;tt class="docutils literal"&gt;initial_setup&lt;/tt&gt; will warn when &lt;tt class="docutils literal"&gt;settings.REGISTRATION_ENABLED&lt;/tt&gt; or
+&lt;tt class="docutils literal"&gt;settings.AUTO_APPROVE_NEW_USERS&lt;/tt&gt; are &lt;tt class="docutils literal"&gt;True&lt;/tt&gt;. Fixes
+&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/security/advisories/GHSA-88x5-8vgr-r3p3"&gt;GHSA-88x5-8vgr-r3p3&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Only super-user can reset email addresses for other users. Fixes
+&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/security/advisories/GHSA-jrh7-8rq5-68g6"&gt;GHSA-jrh7-8rq5-68g6&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Use normalized &lt;tt class="docutils literal"&gt;$uri&lt;/tt&gt; in NGINX rate-limiting map. Fixes
+&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/security/advisories/GHSA-74rv-7vg9-gc87"&gt;GHSA-74rv-7vg9-gc87&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Strenghten user deactivation functionality. Fixes
+&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/security/advisories/GHSA-pp73-rf9p-xw9j"&gt;GHSA-pp73-rf9p-xw9j&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="improvements"&gt;
+&lt;h3&gt;Improvements&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Update django-tree-queries from 0.29.0 to 0.30.1&lt;/li&gt;
+&lt;li&gt;Update Markdown from 3.11.3 to 3.11.4&lt;/li&gt;
+&lt;li&gt;Update PyGithub from 2.10.0 to 2.11.0&lt;/li&gt;
+&lt;li&gt;Update node_modules/linebreak from 2.0.0 to 2.1.0&lt;/li&gt;
+&lt;li&gt;Update node_modules/pdfmake from 0.3.15 to 0.3.16&lt;/li&gt;
+&lt;li&gt;Visually alert super-user when &lt;tt class="docutils literal"&gt;settings.REGISTRATION_ENABLED&lt;/tt&gt; is &lt;tt class="docutils literal"&gt;True&lt;/tt&gt;&lt;/li&gt;
+&lt;li&gt;Visually alert super-user when &lt;tt class="docutils literal"&gt;settings.AUTO_APROVE_NEW_USERS&lt;/tt&gt; is &lt;tt class="docutils literal"&gt;True&lt;/tt&gt;&lt;/li&gt;
+&lt;li&gt;Clarify settings documentation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="api"&gt;
+&lt;h3&gt;API&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Treat empty query argument to &lt;tt class="docutils literal"&gt;*.deactivate&lt;/tt&gt; API methods as invalid request&lt;/li&gt;
+&lt;li&gt;Explicitly add &lt;tt class="docutils literal"&gt;api_password&lt;/tt&gt; and &lt;tt class="docutils literal"&gt;apipassword&lt;/tt&gt; to restricted API lookup
+fields&lt;/li&gt;
+&lt;li&gt;Method &lt;tt class="docutils literal"&gt;User.deactivate()&lt;/tt&gt; now excludes the current user&lt;/li&gt;
+&lt;li&gt;Method &lt;tt class="docutils literal"&gt;User.deactivate()&lt;/tt&gt; now raises an error instead of deactivating the
+last super-user&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="settings"&gt;
+&lt;h3&gt;Settings&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Change &lt;tt class="docutils literal"&gt;AUTO_APPROVE_NEW_USERS&lt;/tt&gt; to &lt;tt class="docutils literal"&gt;False&lt;/tt&gt;. New accounts must now be
+approved by an administrator unless this setting is overridden&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="refactoring-and-testing"&gt;
+&lt;h3&gt;Refactoring and testing&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Update locust from 2.47.0 to 2.48.0&lt;/li&gt;
+&lt;li&gt;Update pylint from 4.1.4 to 4.1.5&lt;/li&gt;
+&lt;li&gt;Update node_modules/cross-spawn from 7.0.6 to 7.1.2&lt;/li&gt;
+&lt;li&gt;Update node_modules/eslint from 10.15.0 to 10.16.0&lt;/li&gt;
+&lt;li&gt;Update &lt;a class="reference external" href="mailto:node_modules/&amp;#64;eslint/config-array"&gt;node_modules/&amp;#64;eslint/config-array&lt;/a&gt; from 0.23.6 to 0.23.7&lt;/li&gt;
+&lt;li&gt;Update node_modules/ignore from 7.0.13 to 7.0.17&lt;/li&gt;
+&lt;li&gt;Update node_modules/minimatch from 10.2.6 to 11.0.10&lt;/li&gt;
+&lt;li&gt;Update node_modules/terser from 5.51.2 to 5.51.4&lt;/li&gt;
+&lt;li&gt;Update node_modules/typescript-eslint from 8.72.0 to 8.74.0&lt;/li&gt;
+&lt;li&gt;Add setuptools to devel requirements&lt;/li&gt;
+&lt;li&gt;Name the XML-RPC URL so it can be resolved with &lt;tt class="docutils literal"&gt;reverse()&lt;/tt&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section" id="changes-since-kiwi-tcms-enterprise-v17-3-mt"&gt;
+&lt;h2&gt;Changes since Kiwi TCMS Enterprise v17.3-mt&lt;/h2&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Based on Kiwi TCMS v17.4&lt;/li&gt;
+&lt;li&gt;Update django-oauth-toolkit from 3.4.1 to 3.4.2&lt;/li&gt;
+&lt;li&gt;Update django-ses from 4.9.1 to 4.10.0&lt;/li&gt;
+&lt;li&gt;Update kiwitcms-tenants from 4.13.0 to 4.14.0&lt;/li&gt;
+&lt;li&gt;Update sentry-sdk from 2.75.0 to 3.0.2&lt;/li&gt;
+&lt;li&gt;Update social-auth-app-django from 8.1.0 to 8.2.0&lt;/li&gt;
+&lt;li&gt;Add support for API tokens. New tokens default to 7 days validity&lt;/li&gt;
+&lt;li&gt;Add &lt;tt class="docutils literal"&gt;auth_allowed&lt;/tt&gt; to the social auth pipeline&lt;/li&gt;
+&lt;li&gt;Document the &lt;tt class="docutils literal"&gt;SOCIAL_AUTH_WHITELISTED_DOMAINS&lt;/tt&gt; / &lt;tt class="docutils literal"&gt;SOCIAL_AUTH_WHITELISTED_EMAILS&lt;/tt&gt;
+settings for tightening OAuth login configuation&lt;/li&gt;
+&lt;li&gt;Document example usage of mount-s3 command&lt;/li&gt;
+&lt;li&gt;Install util-linux-core inside container, provides the &lt;tt class="docutils literal"&gt;umount&lt;/tt&gt; command&lt;/li&gt;
+&lt;li&gt;Assign the name &lt;tt class="docutils literal"&gt;kiwitcms&lt;/tt&gt; to the existing uid 1001 inside container&lt;/li&gt;
+&lt;li&gt;Use normalized &lt;tt class="docutils literal"&gt;$uri&lt;/tt&gt; inside NGINX config&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="private-container-images"&gt;
+&lt;h2&gt;Private container images&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;pre class="literal-block"&gt;
+hub.kiwitcms.eu/kiwitcms/version            17.4 (aarch64)          7953b10c9ed6    10 Dec 2026     1.11GB
+hub.kiwitcms.eu/kiwitcms/version            17.4 (x86_64)           392ab0b01f8b    10 Dec 2026     1.11GB
+hub.kiwitcms.eu/kiwitcms/enterprise         17.4-mt (aarch64)       12864be5e88a    10 Dec 2026     1.58GB
+hub.kiwitcms.eu/kiwitcms/enterprise         17.4-mt (x86_64)        c27a9428ca15    10 Dec 2026     1.58GB
+&lt;/pre&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt; version tagged, multi-arch and Enterprise
+&lt;a class="reference external" href="/containers/"&gt;container images&lt;/a&gt; are available only to
+&lt;a class="reference external" href="/#subscriptions"&gt;subscribers&lt;/a&gt;!&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="other-important-releases"&gt;
+&lt;h2&gt;Other important releases&lt;/h2&gt;
+&lt;div class="section" id="tcms-api-v17-3-03-dec-2026"&gt;
+&lt;h3&gt;tcms-api v17.3 (03 Dec 2026)&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Allow additional HTTP headers (Josh Lubawy)&lt;/li&gt;
+&lt;li&gt;Add reference in CI yaml how to override CA trust stores. Closes
+&lt;a class="reference external" href="https://github.com/kiwitcms/tcms-api/issues/56"&gt;Issue #56&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add &lt;tt class="docutils literal"&gt;&amp;#64;tcms_api.plugin_helpers.TestCase&lt;/tt&gt; decorator for stable test case identification.
+Closes &lt;a class="reference external" href="https://github.com/kiwitcms/tcms-api/issues/126"&gt;Issue #126&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add support for bearer token authentication - specify &lt;tt class="docutils literal"&gt;token&lt;/tt&gt; field in
+&lt;tt class="docutils literal"&gt;tcms.conf&lt;/tt&gt; or pass via &lt;tt class="docutils literal"&gt;extra_headers&lt;/tt&gt; to &lt;tt class="docutils literal"&gt;TCMS()&lt;/tt&gt; class&lt;/li&gt;
+&lt;li&gt;Remove Kerberos integration - removed in Kiwi TCMS Enterprise v16.5-mt&lt;/li&gt;
+&lt;li&gt;Require Python 3.9 or later&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="kiwitcms-pytest-plugin-v17-3-04-dec-2026"&gt;
+&lt;h3&gt;kiwitcms-pytest-plugin v17.3 (04 Dec 2026)&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Update tcms-api from 15.0 to 17.3&lt;/li&gt;
+&lt;li&gt;Support the &lt;tt class="docutils literal"&gt;&amp;#64;tcms_api.plugin_helpers.TestCase&lt;/tt&gt; decorator for stable
+test case identification&lt;/li&gt;
+&lt;li&gt;Update TestCase.text from the docstring only when the database value is
+empty&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;div class="section" id="kiwitcms-django-plugin-v17-3-03-dec-2026"&gt;
+&lt;h3&gt;kiwitcms-django-plugin v17.3 (03 Dec 2026)&lt;/h3&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Update tcms-api from 12.7 to 17.3&lt;/li&gt;
+&lt;li&gt;Support the &lt;tt class="docutils literal"&gt;&amp;#64;tcms_api.plugin_helpers.TestCase&lt;/tt&gt; decorator for
+stable test case identification&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section" id="how-to-upgrade"&gt;
+&lt;h2&gt;How to upgrade&lt;/h2&gt;
+&lt;p&gt;Follow the
+&lt;a class="reference external" href="https://kiwitcms.readthedocs.io/en/latest/installing_docker.html#upgrading-instructions"&gt;Upgrading instructions&lt;/a&gt;
+from our documentation.&lt;/p&gt;
+&lt;p&gt;Happy testing!&lt;/p&gt;
+&lt;p&gt;---&lt;/p&gt;
+&lt;p&gt;If you like what we're doing please help us grow:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/stargazers"&gt;Give ⭐ on GitHub&lt;/a&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;a class="reference external" href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;amp;id=c970a37581"&gt;Join our newsletter&lt;/a&gt;
+and follow all news;&lt;/li&gt;
+&lt;li&gt;&lt;a class="reference external" href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
+&lt;li&gt;&lt;a class="reference external" href="/partners/"&gt;Become a reseller&lt;/a&gt; and help us serve your community&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+</content><category term="misc"/><category term="releases"/></entry><entry><title>Who is using Kiwi TCMS in Nov 2026</title><link href="/blog/kiwi-tcms-team/2026/12/02/who-is-using-kiwi-tcms-in-nov-2026/" rel="alternate"/><published>2026-12-02T20:00:00+02:00</published><updated>2026-12-02T20:00:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-02:/blog/kiwi-tcms-team/2026/12/02/who-is-using-kiwi-tcms-in-nov-2026/</id><summary type="html">&lt;p&gt;&lt;img alt="2026 banner" src="/images/analytics/2026/banner+nov2026.png" title="Nov 2026 - new instances"&gt;&lt;/p&gt;
 &lt;p&gt;November 2026 brought another wave of organizations whose Kiwi TCMS instances
 crossed the 1000-events mark for the first time. Below is a short, by no means
 exhaustive, look at who they are and what they do.&lt;/p&gt;
@@ -10558,51 +10735,4 @@ and follow all project news;&lt;/li&gt;
 and an awesome open source hacker;&lt;/li&gt;
 &lt;li&gt;&lt;a class="reference external" href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
 &lt;/ul&gt;
-</content><category term="misc"/><category term="releases"/></entry><entry><title>Call for participation: Testing and Automation devroom, FOSDEM'22</title><link href="/blog/kiwi-tcms-team/2021/12/06/call-for-participation-testing-and-automation-devroom-fosdem22/" rel="alternate"/><published>2021-12-06T19:40:00+02:00</published><updated>2021-12-06T19:40:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2021-12-06:/blog/kiwi-tcms-team/2021/12/06/call-for-participation-testing-and-automation-devroom-fosdem22/</id><summary type="html">&lt;p&gt;&lt;img alt="&amp;quot;Cfp banner&amp;quot;" src="/images/fosdem/2022/banner.png" title="Cfp banner"&gt;&lt;/p&gt;
-&lt;p&gt;Attention testers! On behalf of
-&lt;a href="https://fosdem-testingautomation.github.io/"&gt;&lt;em&gt;Testing and Automation devroom&lt;/em&gt;&lt;/a&gt;
-we'd like to announce that call for participation is now open.&lt;/p&gt;
-&lt;p&gt;Here are some ideas for topics that are a good fit for this devroom:&lt;/p&gt;
-&lt;p&gt;Testing in the real, open source world&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;War stories/strategies for testing large scale or complex …&lt;/li&gt;&lt;/ul&gt;</summary><content type="html">&lt;p&gt;&lt;img alt="&amp;quot;Cfp banner&amp;quot;" src="/images/fosdem/2022/banner.png" title="Cfp banner"&gt;&lt;/p&gt;
-&lt;p&gt;Attention testers! On behalf of
-&lt;a href="https://fosdem-testingautomation.github.io/"&gt;&lt;em&gt;Testing and Automation devroom&lt;/em&gt;&lt;/a&gt;
-we'd like to announce that call for participation is now open.&lt;/p&gt;
-&lt;p&gt;Here are some ideas for topics that are a good fit for this devroom:&lt;/p&gt;
-&lt;p&gt;Testing in the real, open source world&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;War stories/strategies for testing large scale or complex projects&lt;/li&gt;
-&lt;li&gt;Demystify resource e.g. systems/device/cloud provisioning in a CI loop&lt;/li&gt;
-&lt;li&gt;Tools that extend the ability to test low-level code, e.g. bootloaders, init
-systems, etc.&lt;/li&gt;
-&lt;li&gt;Projects that are introducing new/interesting ways of testing "systems"&lt;/li&gt;
-&lt;li&gt;Address the automated testing frameworks fragmentation&lt;/li&gt;
-&lt;li&gt;Lessons learned from testing&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Cool Tools (good candidates for lightning talks)&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;How your open source tool made developing quality software better&lt;/li&gt;
-&lt;li&gt;What tools do you use to setup your CI/CD&lt;/li&gt;
-&lt;li&gt;Combining projects/plugins/tools to build amazing things "Not enough people in
-the open source community know how to use $X, but here's a tutorial on how to
-use $X to make your project better."&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;In the past the devroom has seen both newbies/students and experienced professionals and
-past speakers as part of the audience and talks covering from beginner/practical
-to advanced/abstract topics. If you have doubts then submit your proposal and
-leave a comment for the devroom managers and we'll get back to you.&lt;/p&gt;
-&lt;p&gt;Checkout
-&lt;a href="https://fosdem-testingautomation.github.io/"&gt;https://fosdem-testingautomation.github.io/&lt;/a&gt; for more information!&lt;/p&gt;
-&lt;p&gt;Happy Testing!&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;If you like what we're doing and how Kiwi TCMS supports various communities
-please help us!&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://github.com/kiwitcms/kiwitcms/stargazers"&gt;Give ⭐ on GitHub&lt;/a&gt;;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://opencollective.com/kiwitcms/donate"&gt;Donate via Open Collective&lt;/a&gt; as low as 1 EUR;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;amp;id=c970a37581"&gt;Join our newsletter&lt;/a&gt;
-  and follow all project news;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://kiwitcms.readthedocs.io/en/latest/contribution.html"&gt;Become a contributor&lt;/a&gt; and an awesome open source hacker;&lt;/li&gt;
-&lt;li&gt;&lt;a href="/#subscriptions"&gt;Become a customer&lt;/a&gt; and we'll share our profits with the community&lt;/li&gt;
-&lt;/ul&gt;</content><category term="misc"/><category term="community"/><category term="events"/></entry></feed>
+</content><category term="misc"/><category term="releases"/></entry></feed>
