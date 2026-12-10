@@ -31,7 +31,7 @@ vendor lock-in for our SaaS customers!
 - Existing subscriptions may upgrade if they wish to unlock this service
 
 IMPORTANT: Due to technical and security considerations we cannot provide
-real-time access to the underlying database cluster however we are working in that direction!
+real-time access to the underlying database cluster at the moment but we are working in that direction!
 We are also researching the technicalities behind enabling *Bring Your Own Storage* for
 file uploads!
 
