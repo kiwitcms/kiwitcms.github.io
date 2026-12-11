@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
-<title id="title">Token authentication for XML-RPC</title>
+<title id="title">Token authentication for API requests</title>
 <desc id="desc">Create an API token via MORE - API Help - Create Token in Kiwi TCMS and use it with tcms-api</desc>
 
 <rect x="0" y="0" width="1200" height="630" fill="#F8F8F8"/>
@@ -21,7 +21,7 @@
 <!-- LEFT: headline -->
 <text x="90" y="144" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">Token</text>
 <text x="90" y="250" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">authentication</text>
-<text x="90" y="356" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">for XML-RPC</text>
+<text x="90" y="356" font-family="Rubik" font-weight="800" font-size="66" fill="#1B3D32">for API requests</text>
 <text x="90" y="476" font-family="Rubik" font-size="28" fill="#357E27">with <tspan font-weight="800">tcms-api 17.3</tspan> &amp;</text>
 <text x="90" y="512" font-family="Rubik" font-size="28" fill="#357E27"><tspan font-weight="800">Kiwi TCMS Enterprise 17.4-mt</tspan></text>
 
