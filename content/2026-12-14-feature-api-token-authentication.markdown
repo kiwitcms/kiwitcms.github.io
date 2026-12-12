@@ -1,5 +1,5 @@
 Title: Feature spotlight: Token authentication for API requests
-Headline: per-tenant, per-user tokens for tcms-api and JSON-RPC clients
+Headline: for XML-RPC and JSON-RPC protocols, support in tcms-api client
 date: 2026-12-14 12:00
 comments: true
 og_image: images/features/api-token-auth/banner.png
@@ -8,26 +8,22 @@ tags: features
 
 ![Token authentication for API requests banner](/images/features/api-token-auth/banner.png "Token authentication for API requests banner")
 
-Kiwi TCMS has always exposed its entire data model over XML-RPC and JSON-RPC.
-The [tcms-api](https://tcms-api.readthedocs.io/) library wraps the XML-RPC
-endpoint for Python users, but authentication was limited to a username and
-password: either the credentials of a real person or a dedicated bot account
-shared between all integrations.
+Kiwi TCMS has been exposing its rich API over XML-RPC and JSON-RPC protocols
+for a long time, however authentication was limited to a username/password
+combination. There are either personal or at the very best a shared
+service account used for API integrations, like our own *kiwitcms-bot*.
+This works great for a small team but is not optimal for a large organization
+using OAuth login and/or disabling password reset!
 
-**Kiwi TCMS Enterprise 17.4-mt** adds API tokens: a bearer token which belongs
-to a single user, lives inside a single tenant and can be revoked at any time
-without touching that user's password. Together with the JSON-RPC audience
-support coming in **Kiwi TCMS 17.5**, the same token can talk to both RPC
-endpoints.
-
-This feature is available as part of the **Kiwi TCMS Enterprise**
-[subscription](/#subscriptions)!
+*Kiwi TCMS Enterprise* 17.4-mt adds token authentication for API requests!
+A single user could define multiple tokens, with different validity periods,
+to be used for various services and integrations. Tokens are a separate entity of
+the user account and can be revoked at any time!
 
 
 ## Creating a token
 
-API tokens are managed from the same place as the API documentation: the
-**MORE → API Help** menu.
+API tokens are managed from the **MORE → API Help** menu:
 
 ![MORE -> API Help menu](/images/features/api-token-auth/step_00_api_help_menu.png "MORE -> API Help menu")
 
@@ -45,18 +41,23 @@ database, so it cannot be shown again later.
 Existing tokens are listed under **MORE → API Help → Authorized Tokens**:
 
 ![Authorized tokens](/images/features/api-token-auth/step_03_authorized_tokens.png "Authorized tokens")
+**Note** that the *Authorized Tokens* page will display both API tokens and
+MCP tokens! API tokens follow a more rigid naming structure and are easy to spot.
 
-Keep in mind that a token is not limited to the XML-RPC endpoint. It
-authenticates the user for any RPC call the user is allowed to make, including
-JSON-RPC calls.
+A token can be revoked from the same **Authorized Tokens** page. Revocation is
+immediate: the next request which presents the token is rejected.
+
+![Revoke an API token](/images/features/api-token-auth/step_06_revoke_confirm.png "Revoke an API token")
+
+![No authorized tokens left](/images/features/api-token-auth/step_07_tokens_after_revoke.png "No authorized tokens left")
 
 
-## Using the token with tcms-api
+## Using the token with the tcms-api library
 
-The `tcms-api` library understands a `token` key inside `~/.tcms.conf` since
-version 17.3. Replace the username and password with the token:
-
-![~/.tcms.conf with a token](/images/features/api-token-auth/step_04_tcms_conf.png "~/.tcms.conf with a token")
+The
+[tcms-api](https://tcms-api.readthedocs.io/en/latest/modules/tcms_api.html#module-tcms_api)
+library understands a `token` key inside its `~/.tcms.conf` since
+version 17.3. Replace the username and password with the token value:
 
 ```ini
 [tcms]
@@ -64,19 +65,19 @@ url = https://<kiwitcms-host>/xml-rpc/
 token = <your-token>
 ```
 
-No `Auth.login` call is made when a token is configured. The library sends an
-`Authorization: Bearer <token>` header with every request instead. Token
-authentication requires HTTPS; `tcms-api` refuses to send a token over plain
-HTTP.
+When a token is configured the library doesn't make an `Auth.login` call
+and does not keep a session cookie in memory. Instead it sends an
+`Authorization: Bearer <token>` header with every request.
+
+**IMPORTANT:** token authentication requires HTTPS; `tcms-api` refuses to send a
+token over plain text HTTP.
 
 When both `token` and `username`/`password` are present the token takes
 precedence. This makes it possible to keep a single config file and switch
 between a personal account and a token without editing code.
 
-The token can also be passed programmatically, which is useful for CI jobs and
-containers where no config file is mounted:
-
-![tcms-api with an explicit Authorization header](/images/features/api-token-auth/step_05_tcms_api.png "tcms-api with an explicit Authorization header")
+The token can also be passed programmatically, which is useful for custom
+programs or scripts which integrate with the Kiwi TCMS API:
 
 ```python
 import os
@@ -95,18 +96,21 @@ for plan in rpc.TestPlan.filter({}):
 An explicit `Authorization` header passed via `extra_headers` takes precedence
 over a configured token, so a single process can talk to several tenants.
 
+Many thanks to **Josh Lubawy** for contributing the `extra_headers` capability
+to `tcms-api`!
+
 
 ## JSON-RPC clients
 
 XML-RPC is convenient for Python, but browser code and many modern HTTP clients
-prefer JSON. Kiwi TCMS 17.5 issues tokens with **two** resource indicators:
+prefer [JSON-RPC](https://www.jsonrpc.org/specification).
+In *Kiwi TCMS Enterprise* 17.5-mt API tokens will be issued
+with **two** resource indicators:
 
 - `https://<kiwitcms-host>/xml-rpc/`
 - `https://<kiwitcms-host>/json-rpc/`
 
-That means the same token is accepted by both endpoints. This is the JSON-RPC
-envelope used by Kiwi TCMS' own UI, adapted from
-[`jsonrpc.js`](https://github.com/kiwitcms/kiwitcms/blob/master/tcms/static/js/jsonrpc.js):
+That means the same token will be accepted by both endpoints. For example:
 
 ```javascript
 $.ajax({
@@ -137,15 +141,11 @@ The equivalent `curl` request is:
 
 ```bash
 curl -s https://<kiwitcms-host>/json-rpc/ \
-    -H "Authorization: Bearer $TCMS_TOKEN" \
+    -H "Authorization: Bearer $TOKEN" \
     -H "Content-Type: application/json" \
     -d '{"jsonrpc": "2.0", "method": "TestCase.filter",
          "params": [{"summary__icontains": "login"}], "id": "jsonrpc"}'
 ```
-
-Notice that there is no separate login endpoint and no cookie handling. The
-token is the whole authentication story on both transports.
-
 
 ## Per-tenant and per-user by design
 
@@ -171,12 +171,6 @@ This is a better fit for integrations than a shared bot account:
 - no password has to be copied into a CI variable;
 - the token can expire automatically.
 
-A token can be revoked from the same **Authorized Tokens** page. Revocation is
-immediate: the next request which presents the token is rejected.
-
-![Revoke an API token](/images/features/api-token-auth/step_06_revoke_confirm.png "Revoke an API token")
-
-![No authorized tokens left](/images/features/api-token-auth/step_07_tokens_after_revoke.png "No authorized tokens left")
 
 
 ## How it is implemented
