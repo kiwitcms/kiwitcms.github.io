@@ -15,10 +15,16 @@ service account used for API integrations, like our own *kiwitcms-bot*.
 This works great for a small team but is not optimal for a large organization
 using OAuth login and/or disabling password reset!
 
-*Kiwi TCMS Enterprise* 17.4-mt adds token authentication for API requests!
+*Kiwi TCMS Enterprise* 17.4-mt adds token authentication for API requests:
+
+- each CI job or script gets its own token, named after its purpose;
+- revoking one token does not break the others;
+- no password has to be copied into a CI variable;
+- the token can expire automatically.
+
 A single user could define multiple tokens, with different validity periods,
-to be used for various services and integrations. Tokens are a separate entity of
-the user account and can be revoked at any time!
+to be used for various services and integrations. Tokens are a separate entity
+owned by the user account and can be revoked at any time!
 
 
 ## Creating a token
@@ -42,7 +48,8 @@ Existing tokens are listed under **MORE → API Help → Authorized Tokens**:
 
 ![Authorized tokens](/images/features/api-token-auth/step_03_authorized_tokens.png "Authorized tokens")
 **Note** that the *Authorized Tokens* page will display both API tokens and
-MCP tokens! API tokens follow a more rigid naming structure and are easy to spot.
+[MCP tokens]({filename}2026-11-05-feature-model-context-protocol.markdown)!
+API tokens follow a more rigid naming structure and are easy to spot.
 
 A token can be revoked from the same **Authorized Tokens** page. Revocation is
 immediate: the next request which presents the token is rejected.
@@ -147,35 +154,9 @@ curl -s https://<kiwitcms-host>/json-rpc/ \
          "params": [{"summary__icontains": "login"}], "id": "jsonrpc"}'
 ```
 
-## Per-tenant and per-user by design
+## Implementation details
 
-Two properties are worth spelling out:
-
-**Per-tenant.** OAuth 2 applications and access tokens are stored in the
-tenant's own PostgreSQL schema, next to the test data they protect. The token's
-resource indicators contain the tenant's hostname, and RFC 8707 audience
-validation compares them against the URL being called. A token created on
-`acme.kiwitcms.example.com` cannot be replayed against
-`globex.kiwitcms.example.com`, even if both tenants live on the same Kiwi TCMS
-deployment.
-
-**Per-user.** Every token belongs to the user who created it and acts as that
-user. Permissions, group membership, tenant access and audit trails are the
-same as for a password login. Deleting or deactivating the user invalidates
-their tokens as well. A token is *not* a tenant-wide API key.
-
-This is a better fit for integrations than a shared bot account:
-
-- each CI job or script gets its own token, named after its purpose;
-- revoking one token does not break the others;
-- no password has to be copied into a CI variable;
-- the token can expire automatically.
-
-
-
-## How it is implemented
-
-The token UI creates a confidential OAuth 2 application with the
+The *Create API Token* page creates a confidential OAuth2 application with the
 `client_credentials` grant and an access token on top of it. The token value is
 generated with `secrets.token_urlsafe(48)` and stored using
 django-oauth-toolkit's hashed token support, so the database never contains the
@@ -184,32 +165,28 @@ raw value.
 Authentication itself is handled by
 `oauth2_provider.middleware.OAuth2TokenMiddleware`. It inspects the
 `Authorization` header on every request and, when the token is valid, sets
-`request.user` before the RPC view runs. This is why both XML-RPC and JSON-RPC
-work without protocol-specific code, and why the normal Kiwi TCMS permission
-checks apply unchanged.
+`request.user` before the API request is processed further.
+The regular Kiwi TCMS permission checks apply unchanged - API tokens nether grant
+nor restric the level of API access a user already has.
 
-Validity is enforced by the token's `expires` timestamp. Expired tokens are
-rejected by the same middleware, and deactivating a user sets all of their
-tokens to an already-expired date.
+Expired tokens are rejected by the middleware, and deactivating a user sets all of their
+tokens to a timestamp in the past, e.g. makes the tokens already-expired.
 
-Because this is built on django-oauth-toolkit, the OAuth 2.1 authorization
-server used by the [Model Context Protocol server]({filename}2026-11-05-feature-model-context-protocol.markdown)
-is the same component. API tokens are simply a pre-authorized, long-lived
-credential for the RPC endpoints, while MCP clients go through the interactive
-authorization flow.
+Two properties are worth spelling out:
 
+**Per-tenant:** API tokens are stored in the tenant's own schema,
+next to the test data they can access. The token's
+resource indicators contain the tenant's hostname, and RFC 8707 audience
+validation compares them against the URL being called. A token created on
+`acme.kiwitcms.example.com` cannot be replayed against
+`globex.kiwitcms.example.com`. A token is *not* a tenant-wide API key.
 
-## Upgrading
+**Per-user:** Every token belongs to the user who created it and acts as that
+user. Permissions and group membership are the same as for a password login.
+Deleting or deactivating the user invalidates their tokens as well.
 
-- Upgrade to Kiwi TCMS Enterprise 17.4-mt (or later) to get token management.
-- Upgrade `tcms-api` to 17.3 or later to use the `token` config key.
-- JSON-RPC audience support ships with Kiwi TCMS 17.5; older tokens are valid
-  for XML-RPC only and must be re-created after the upgrade.
-- Always use HTTPS. Tokens are bearer credentials: anyone who obtains one can
-  act as the user until it expires or is revoked.
 
 Happy Testing!
-
 
 ---
 
