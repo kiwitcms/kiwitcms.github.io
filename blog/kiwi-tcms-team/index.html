@@ -102,6 +102,171 @@
 
     <article class="blog-list">
         <div class="header">
+            <a href="/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/" rel="bookmark" title="Permalink to Feature spotlight: Token authentication for API requests">
+                <h1 class="top-header">Feature spotlight: Token authentication for API requests</h1>
+            </a>
+
+            <p class="post-meta">Posted by
+                    <a href="/blog/kiwi-tcms-team/">Kiwi TCMS Team</a>
+                on Mon 14 December 2026
+            </p>
+        </div>
+
+        <div class="content">
+            <p><img alt="Token authentication for API requests banner" src="/images/features/api-token-auth/banner.png" title="Token authentication for API requests banner"></p>
+<p>Kiwi TCMS has been exposing its rich API over XML-RPC and JSON-RPC protocols
+for a long time, however authentication was limited to a username/password
+combination. These are either personal or at the very best a shared
+service account, like our own <em>kiwitcms-bot</em>.
+This works great for a small team but is not optimal for a large organization
+using OAuth login and/or disabling password reset!</p>
+<p><em>Kiwi TCMS Enterprise</em> 17.4-mt adds token authentication for API requests:</p>
+<ul>
+<li>each CI job or script gets its own token, named after its purpose;</li>
+<li>revoking one token does not break the others;</li>
+<li>no password has to be copied across multiple systems;</li>
+<li>the token expires automatically.</li>
+</ul>
+<p>A single user could define multiple tokens, with different validity periods,
+to be used for various services and integrations. Tokens are a separate entity
+owned by the user account and can be revoked at any time!</p>
+<h2>Creating a token</h2>
+<p>API tokens are managed from the <strong>MORE → API Help</strong> menu:</p>
+<p><img alt="MORE -&gt; API Help menu" src="/images/features/api-token-auth/step_00_api_help_menu.png" title="MORE -&gt; API Help menu"></p>
+<p>Select <strong>Create Token</strong>, give the token a name which describes its purpose and
+choose how long it should be valid. The default is 7 days; 30, 60, 90 and 180
+days are also available.</p>
+<p><img alt="Create API token" src="/images/features/api-token-auth/step_01_create_token.png" title="Create API token"></p>
+<p>The token is displayed exactly once. Copy it now - only a hash is stored in the
+database, so it cannot be shown again later.</p>
+<p><img alt="API token created" src="/images/features/api-token-auth/step_02_token_created.png" title="API token created"></p>
+<p>Existing tokens are listed under <strong>MORE → API Help → Authorized Tokens</strong>:</p>
+<p><img alt="Authorized tokens" src="/images/features/api-token-auth/step_03_authorized_tokens.png" title="Authorized tokens">
+<strong>Note</strong> that the <em>Authorized Tokens</em> page will display both API tokens and
+<a href="/blog/kiwi-tcms-team/2026/11/05/feature-spotlight-model-context-protocol/">MCP tokens</a>!
+API tokens follow a more rigid naming structure and are easy to spot.</p>
+<p>A token can be revoked from the same <strong>Authorized Tokens</strong> page. Revocation is
+immediate: the next request which presents the token is rejected.</p>
+<p><img alt="Revoke an API token" src="/images/features/api-token-auth/step_06_revoke_confirm.png" title="Revoke an API token"></p>
+<p><img alt="No authorized tokens left" src="/images/features/api-token-auth/step_07_tokens_after_revoke.png" title="No authorized tokens left"></p>
+<h2>Using the token with the tcms-api library</h2>
+<p>The
+<a href="https://tcms-api.readthedocs.io/en/latest/modules/tcms_api.html#module-tcms_api">tcms-api</a>
+library understands a <code>token</code> key inside its <code>~/.tcms.conf</code> since
+version 17.3. Replace the username and password with the token value:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[tcms]</span>
+<span class="na">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">https://&lt;kiwitcms-host&gt;/xml-rpc/</span>
+<span class="na">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&lt;your-token&gt;</span>
+</code></pre></div>
+
+<p>When a token is configured the library doesn't make an <code>Auth.login</code> call
+and does not keep a session cookie in memory. Instead it sends an
+<code>Authorization: Bearer &lt;token&gt;</code> header with every request.</p>
+<p><strong>IMPORTANT:</strong> token authentication requires HTTPS; <code>tcms-api</code> refuses to send a
+token over plain text HTTP.</p>
+<p>When both <code>token</code> and <code>username</code>/<code>password</code> are present the token takes
+precedence. This makes it possible to keep a single config file and switch
+between a personal account and a token without editing code.</p>
+<p>The token can also be passed programmatically, which is useful for custom
+programs or scripts which integrate with the Kiwi TCMS API:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">from</span> <span class="nn">tcms_api</span> <span class="kn">import</span> <span class="n">TCMS</span>
+
+<span class="n">token</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;KIWI_TCMS_API_TOKEN&quot;</span><span class="p">]</span>
+<span class="n">rpc</span> <span class="o">=</span> <span class="n">TCMS</span><span class="p">(</span>
+    <span class="s2">&quot;https://&lt;kiwitcms-host&gt;/xml-rpc/&quot;</span><span class="p">,</span>
+    <span class="n">extra_headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">},</span>
+<span class="p">)</span><span class="o">.</span><span class="n">exec</span>
+
+<span class="k">for</span> <span class="n">plan</span> <span class="ow">in</span> <span class="n">rpc</span><span class="o">.</span><span class="n">TestPlan</span><span class="o">.</span><span class="n">filter</span><span class="p">({}):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;TP-</span><span class="si">{</span><span class="n">plan</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">plan</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>An explicit <code>Authorization</code> header passed via <code>extra_headers</code> takes precedence
+over a configured token, so a single process can talk to several tenants.</p>
+<p>Many thanks to <strong>Josh Lubawy</strong> for contributing the <code>extra_headers</code> capability
+to <code>tcms-api</code>!</p>
+<h2>JSON-RPC clients</h2>
+<p>XML-RPC is convenient for Python, but browser code and many modern HTTP clients
+prefer <a href="https://www.jsonrpc.org/specification">JSON-RPC</a>.
+In <em>Kiwi TCMS Enterprise</em> 17.5-mt API tokens will be issued
+with <strong>two</strong> resource indicators:</p>
+<ul>
+<li><code>https://&lt;kiwitcms-host&gt;/xml-rpc/</code></li>
+<li><code>https://&lt;kiwitcms-host&gt;/json-rpc/</code></li>
+</ul>
+<p>That means the same token will be accepted by both endpoints. For example:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;https://&lt;kiwitcms-host&gt;/json-rpc/&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;POST&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">contentType</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">dataType</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;json&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s1">&#39;Authorization&#39;</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">token</span><span class="si">}</span><span class="sb">`</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">        </span><span class="nx">jsonrpc</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;2.0&#39;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;TestCase.filter&#39;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="nx">summary__icontains</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;login&#39;</span><span class="p">}],</span>
+<span class="w">        </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;jsonrpc&#39;</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">    </span><span class="nx">success</span><span class="o">:</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">result</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<p>The equivalent <code>curl</code> request is:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>https://&lt;kiwitcms-host&gt;/json-rpc/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$KIWI_TCMS_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;method&quot;: &quot;TestCase.filter&quot;,</span>
+<span class="s1">         &quot;params&quot;: [{&quot;summary__icontains&quot;: &quot;login&quot;}], &quot;id&quot;: &quot;jsonrpc&quot;}&#39;</span>
+</code></pre></div>
+
+<h2>Implementation details</h2>
+<p>The <em>Create API Token</em> page creates a confidential OAuth2 application with the
+<code>client_credentials</code> grant and an access token on top of it. The token value is
+generated with <code>secrets.token_urlsafe(48)</code> and stored using
+django-oauth-toolkit's hashed token support, so the database never contains the
+raw value.</p>
+<p>Authentication itself is handled by
+<code>oauth2_provider.middleware.OAuth2TokenMiddleware</code>. It inspects the
+<code>Authorization</code> header on every request and, when the token is valid, sets
+<code>request.user</code> before the API request is processed further.
+The regular Kiwi TCMS permission checks apply unchanged - API tokens neither grant
+nor restric the level of API access a user already has.</p>
+<p>Expired tokens are rejected by the middleware, and deactivating a user sets all of their
+tokens to a timestamp in the past, e.g. makes the tokens already-expired.</p>
+<p>Two properties are worth spelling out:</p>
+<p><strong>Per-tenant:</strong> API tokens are stored in the tenant's own schema,
+next to the test data they can access. The token's
+resource indicators contain the tenant's hostname, and RFC 8707 audience
+validation compares them against the URL being called. A token created on
+<code>acme.kiwitcms.example.com</code> cannot be replayed against
+<code>globex.kiwitcms.example.com</code>. A token is <em>not</em> a tenant-wide API key.</p>
+<p><strong>Per-user:</strong> Every token belongs to the user who created it and acts as that
+user. Permissions and group membership are the same as for a password login.
+Deleting or deactivating the user invalidates their tokens as well.</p>
+<p>Happy Testing!</p>
+<hr>
+<p>If you like what we're doing and how Kiwi TCMS supports various communities
+please help us!</p>
+<ul>
+<li><a href="https://github.com/kiwitcms/kiwitcms/stargazers">Give ⭐ on GitHub</a>;</li>
+<li><a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;id=c970a37581">Join our newsletter</a>
+  and follow all project news;</li>
+<li><a href="/#subscriptions">Become a subscriber</a> and help us sustain development</li>
+<li><a href="/partners/">Become a reseller</a> and help us serve your community</li>
+</ul>
+        </div>
+    </article>
+    <article class="blog-list">
+        <div class="header">
             <a href="/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/" rel="bookmark" title="Permalink to Kiwi TCMS 17.4">
                 <h1 class="top-header">Kiwi TCMS 17.4</h1>
             </a>
@@ -2323,38 +2488,6 @@ We are also researching the technicalities behind enabling <em>Bring Your Own St
 file uploads!</p>
 <p>You can find the <em>Private Tenant</em> subscription in the
 <a href="/#subscriptions"><em>Subscriptions</em></a> section on our main page!</p>
-<hr>
-<p>Thank you for using Kiwi TCMS. If you like what we're doing please help us grow:</p>
-<ul>
-<li><a href="https://github.com/kiwitcms/kiwitcms/stargazers">Give ⭐ on GitHub</a>;</li>
-<li><a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;id=c970a37581">Join our newsletter</a>
-  and follow all news;</li>
-<li><a href="/#subscriptions">Become a subscriber</a> and help us sustain development;</li>
-<li><a href="/partners/">Become a reseller</a> and help us serve your community</li>
-</ul>
-        </div>
-    </article>
-    <article class="blog-list">
-        <div class="header">
-            <a href="/blog/kiwi-tcms-team/2026/09/09/kiwi-tcms-images-built-on-red-hat-enterprise-linux/" rel="bookmark" title="Permalink to Kiwi TCMS images built on Red Hat Enterprise Linux">
-                <h1 class="top-header">Kiwi TCMS images built on Red Hat Enterprise Linux</h1>
-            </a>
-
-            <p class="post-meta">Posted by
-                    <a href="/blog/kiwi-tcms-team/">Kiwi TCMS Team</a>
-                on Wed 09 September 2026
-            </p>
-        </div>
-
-        <div class="content">
-            <p><img alt="header image" src="/images/banners/self_support_ubi.png"></p>
-<p>We are happy to announce that <a href="/containers/">private container images</a>
-built on top of Red Hat Enterprise Linux are now explicitly guaranteed for
-<a href="/blog/kiwi-tcms-team/2025/08/20/self-support-subscription-explained/">Self Support subscription</a>!</p>
-<p>Previously only the <code>kiwitcms/enterprise</code> image variant was guaranteed to be built on top of
-Red Hat's Universal Base Image! This guarantee is now explicitly extended to
-<code>kiwitcms/version</code>!</p>
-<p>There is NO such guarantee for the Kiwi TCMS <em>Community Edition</em> container image!</p>
 <hr>
 <p>Thank you for using Kiwi TCMS. If you like what we're doing please help us grow:</p>
 <ul>

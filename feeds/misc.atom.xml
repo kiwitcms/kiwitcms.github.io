@@ -1,5 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Kiwi TCMS - misc</title><link href="/" rel="alternate"/><link href="/feeds/misc.atom.xml" rel="self"/><id>/</id><updated>2026-12-10T12:40:00+02:00</updated><entry><title>Kiwi TCMS 17.4</title><link href="/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/" rel="alternate"/><published>2026-12-10T12:40:00+02:00</published><updated>2026-12-10T12:40:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-10:/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/</id><summary type="html">&lt;p&gt;Dear testers, we're happy to announce Kiwi TCMS version 17.4!&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Kiwi TCMS - misc</title><link href="/" rel="alternate"/><link href="/feeds/misc.atom.xml" rel="self"/><id>/</id><updated>2026-12-14T10:25:00+02:00</updated><entry><title>Feature spotlight: Token authentication for API requests</title><link href="/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/" rel="alternate"/><published>2026-12-14T10:25:00+02:00</published><updated>2026-12-14T10:25:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-14:/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/</id><summary type="html">&lt;p&gt;&lt;img alt="Token authentication for API requests banner" src="/images/features/api-token-auth/banner.png" title="Token authentication for API requests banner"&gt;&lt;/p&gt;
+&lt;p&gt;Kiwi TCMS has been exposing its rich API over XML-RPC and JSON-RPC protocols
+for a long time, however authentication was limited to a username/password
+combination. These are either personal or at the very best a shared
+service account, like our own &lt;em&gt;kiwitcms-bot&lt;/em&gt;.
+This works great for a small team …&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;img alt="Token authentication for API requests banner" src="/images/features/api-token-auth/banner.png" title="Token authentication for API requests banner"&gt;&lt;/p&gt;
+&lt;p&gt;Kiwi TCMS has been exposing its rich API over XML-RPC and JSON-RPC protocols
+for a long time, however authentication was limited to a username/password
+combination. These are either personal or at the very best a shared
+service account, like our own &lt;em&gt;kiwitcms-bot&lt;/em&gt;.
+This works great for a small team but is not optimal for a large organization
+using OAuth login and/or disabling password reset!&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Kiwi TCMS Enterprise&lt;/em&gt; 17.4-mt adds token authentication for API requests:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;each CI job or script gets its own token, named after its purpose;&lt;/li&gt;
+&lt;li&gt;revoking one token does not break the others;&lt;/li&gt;
+&lt;li&gt;no password has to be copied across multiple systems;&lt;/li&gt;
+&lt;li&gt;the token expires automatically.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A single user could define multiple tokens, with different validity periods,
+to be used for various services and integrations. Tokens are a separate entity
+owned by the user account and can be revoked at any time!&lt;/p&gt;
+&lt;h2&gt;Creating a token&lt;/h2&gt;
+&lt;p&gt;API tokens are managed from the &lt;strong&gt;MORE → API Help&lt;/strong&gt; menu:&lt;/p&gt;
+&lt;p&gt;&lt;img alt="MORE -&amp;gt; API Help menu" src="/images/features/api-token-auth/step_00_api_help_menu.png" title="MORE -&amp;gt; API Help menu"&gt;&lt;/p&gt;
+&lt;p&gt;Select &lt;strong&gt;Create Token&lt;/strong&gt;, give the token a name which describes its purpose and
+choose how long it should be valid. The default is 7 days; 30, 60, 90 and 180
+days are also available.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Create API token" src="/images/features/api-token-auth/step_01_create_token.png" title="Create API token"&gt;&lt;/p&gt;
+&lt;p&gt;The token is displayed exactly once. Copy it now - only a hash is stored in the
+database, so it cannot be shown again later.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="API token created" src="/images/features/api-token-auth/step_02_token_created.png" title="API token created"&gt;&lt;/p&gt;
+&lt;p&gt;Existing tokens are listed under &lt;strong&gt;MORE → API Help → Authorized Tokens&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Authorized tokens" src="/images/features/api-token-auth/step_03_authorized_tokens.png" title="Authorized tokens"&gt;
+&lt;strong&gt;Note&lt;/strong&gt; that the &lt;em&gt;Authorized Tokens&lt;/em&gt; page will display both API tokens and
+&lt;a href="/blog/kiwi-tcms-team/2026/11/05/feature-spotlight-model-context-protocol/"&gt;MCP tokens&lt;/a&gt;!
+API tokens follow a more rigid naming structure and are easy to spot.&lt;/p&gt;
+&lt;p&gt;A token can be revoked from the same &lt;strong&gt;Authorized Tokens&lt;/strong&gt; page. Revocation is
+immediate: the next request which presents the token is rejected.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Revoke an API token" src="/images/features/api-token-auth/step_06_revoke_confirm.png" title="Revoke an API token"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="No authorized tokens left" src="/images/features/api-token-auth/step_07_tokens_after_revoke.png" title="No authorized tokens left"&gt;&lt;/p&gt;
+&lt;h2&gt;Using the token with the tcms-api library&lt;/h2&gt;
+&lt;p&gt;The
+&lt;a href="https://tcms-api.readthedocs.io/en/latest/modules/tcms_api.html#module-tcms_api"&gt;tcms-api&lt;/a&gt;
+library understands a &lt;code&gt;token&lt;/code&gt; key inside its &lt;code&gt;~/.tcms.conf&lt;/code&gt; since
+version 17.3. Replace the username and password with the token value:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;[tcms]&lt;/span&gt;
+&lt;span class="na"&gt;url&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;https://&amp;lt;kiwitcms-host&amp;gt;/xml-rpc/&lt;/span&gt;
+&lt;span class="na"&gt;token&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;&amp;lt;your-token&amp;gt;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;When a token is configured the library doesn't make an &lt;code&gt;Auth.login&lt;/code&gt; call
+and does not keep a session cookie in memory. Instead it sends an
+&lt;code&gt;Authorization: Bearer &amp;lt;token&amp;gt;&lt;/code&gt; header with every request.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt; token authentication requires HTTPS; &lt;code&gt;tcms-api&lt;/code&gt; refuses to send a
+token over plain text HTTP.&lt;/p&gt;
+&lt;p&gt;When both &lt;code&gt;token&lt;/code&gt; and &lt;code&gt;username&lt;/code&gt;/&lt;code&gt;password&lt;/code&gt; are present the token takes
+precedence. This makes it possible to keep a single config file and switch
+between a personal account and a token without editing code.&lt;/p&gt;
+&lt;p&gt;The token can also be passed programmatically, which is useful for custom
+programs or scripts which integrate with the Kiwi TCMS API:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;os&lt;/span&gt;
+&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;tcms_api&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;TCMS&lt;/span&gt;
+
+&lt;span class="n"&gt;token&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;environ&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;KIWI_TCMS_API_TOKEN&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
+&lt;span class="n"&gt;rpc&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;TCMS&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;
+    &lt;span class="s2"&gt;&amp;quot;https://&amp;lt;kiwitcms-host&amp;gt;/xml-rpc/&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+    &lt;span class="n"&gt;extra_headers&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Authorization&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Bearer &lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;token&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;},&lt;/span&gt;
+&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;exec&lt;/span&gt;
+
+&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;plan&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;rpc&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;TestPlan&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;filter&lt;/span&gt;&lt;span class="p"&gt;({}):&lt;/span&gt;
+    &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;TP-&lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;plan&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;id&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;: &lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;plan&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;name&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;An explicit &lt;code&gt;Authorization&lt;/code&gt; header passed via &lt;code&gt;extra_headers&lt;/code&gt; takes precedence
+over a configured token, so a single process can talk to several tenants.&lt;/p&gt;
+&lt;p&gt;Many thanks to &lt;strong&gt;Josh Lubawy&lt;/strong&gt; for contributing the &lt;code&gt;extra_headers&lt;/code&gt; capability
+to &lt;code&gt;tcms-api&lt;/code&gt;!&lt;/p&gt;
+&lt;h2&gt;JSON-RPC clients&lt;/h2&gt;
+&lt;p&gt;XML-RPC is convenient for Python, but browser code and many modern HTTP clients
+prefer &lt;a href="https://www.jsonrpc.org/specification"&gt;JSON-RPC&lt;/a&gt;.
+In &lt;em&gt;Kiwi TCMS Enterprise&lt;/em&gt; 17.5-mt API tokens will be issued
+with &lt;strong&gt;two&lt;/strong&gt; resource indicators:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;https://&amp;lt;kiwitcms-host&amp;gt;/xml-rpc/&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;https://&amp;lt;kiwitcms-host&amp;gt;/json-rpc/&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;That means the same token will be accepted by both endpoints. For example:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;ajax&lt;/span&gt;&lt;span class="p"&gt;({&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;url&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;https://&amp;lt;kiwitcms-host&amp;gt;/json-rpc/&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;type&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;POST&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;contentType&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;application/json&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;dataType&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;json&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;headers&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;Authorization&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="sb"&gt;`Bearer &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;token&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;`&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;},&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;data&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;JSON&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;stringify&lt;/span&gt;&lt;span class="p"&gt;({&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nx"&gt;jsonrpc&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;2.0&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nx"&gt;method&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;TestCase.filter&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nx"&gt;params&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[{&lt;/span&gt;&lt;span class="nx"&gt;summary__icontains&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;login&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;}],&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nx"&gt;id&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;jsonrpc&amp;#39;&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;}),&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nx"&gt;success&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;result&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="k"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;result&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;error&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;span class="w"&gt;            &lt;/span&gt;&lt;span class="nx"&gt;console&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;error&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;result&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;error&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;message&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;else&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;span class="w"&gt;            &lt;/span&gt;&lt;span class="nx"&gt;console&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;log&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;result&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;result&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;span class="p"&gt;})&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The equivalent &lt;code&gt;curl&lt;/code&gt; request is:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-s&lt;span class="w"&gt; &lt;/span&gt;https://&amp;lt;kiwitcms-host&amp;gt;/json-rpc/&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;-H&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Authorization: Bearer &lt;/span&gt;&lt;span class="nv"&gt;$KIWI_TCMS_API_TOKEN&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;-H&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Content-Type: application/json&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;-d&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;{&amp;quot;jsonrpc&amp;quot;: &amp;quot;2.0&amp;quot;, &amp;quot;method&amp;quot;: &amp;quot;TestCase.filter&amp;quot;,&lt;/span&gt;
+&lt;span class="s1"&gt;         &amp;quot;params&amp;quot;: [{&amp;quot;summary__icontains&amp;quot;: &amp;quot;login&amp;quot;}], &amp;quot;id&amp;quot;: &amp;quot;jsonrpc&amp;quot;}&amp;#39;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2&gt;Implementation details&lt;/h2&gt;
+&lt;p&gt;The &lt;em&gt;Create API Token&lt;/em&gt; page creates a confidential OAuth2 application with the
+&lt;code&gt;client_credentials&lt;/code&gt; grant and an access token on top of it. The token value is
+generated with &lt;code&gt;secrets.token_urlsafe(48)&lt;/code&gt; and stored using
+django-oauth-toolkit's hashed token support, so the database never contains the
+raw value.&lt;/p&gt;
+&lt;p&gt;Authentication itself is handled by
+&lt;code&gt;oauth2_provider.middleware.OAuth2TokenMiddleware&lt;/code&gt;. It inspects the
+&lt;code&gt;Authorization&lt;/code&gt; header on every request and, when the token is valid, sets
+&lt;code&gt;request.user&lt;/code&gt; before the API request is processed further.
+The regular Kiwi TCMS permission checks apply unchanged - API tokens neither grant
+nor restric the level of API access a user already has.&lt;/p&gt;
+&lt;p&gt;Expired tokens are rejected by the middleware, and deactivating a user sets all of their
+tokens to a timestamp in the past, e.g. makes the tokens already-expired.&lt;/p&gt;
+&lt;p&gt;Two properties are worth spelling out:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Per-tenant:&lt;/strong&gt; API tokens are stored in the tenant's own schema,
+next to the test data they can access. The token's
+resource indicators contain the tenant's hostname, and RFC 8707 audience
+validation compares them against the URL being called. A token created on
+&lt;code&gt;acme.kiwitcms.example.com&lt;/code&gt; cannot be replayed against
+&lt;code&gt;globex.kiwitcms.example.com&lt;/code&gt;. A token is &lt;em&gt;not&lt;/em&gt; a tenant-wide API key.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Per-user:&lt;/strong&gt; Every token belongs to the user who created it and acts as that
+user. Permissions and group membership are the same as for a password login.
+Deleting or deactivating the user invalidates their tokens as well.&lt;/p&gt;
+&lt;p&gt;Happy Testing!&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;If you like what we're doing and how Kiwi TCMS supports various communities
+please help us!&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/kiwitcms/kiwitcms/stargazers"&gt;Give ⭐ on GitHub&lt;/a&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;amp;id=c970a37581"&gt;Join our newsletter&lt;/a&gt;
+  and follow all project news;&lt;/li&gt;
+&lt;li&gt;&lt;a href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
+&lt;li&gt;&lt;a href="/partners/"&gt;Become a reseller&lt;/a&gt; and help us serve your community&lt;/li&gt;
+&lt;/ul&gt;</content><category term="misc"/><category term="features"/></entry><entry><title>Kiwi TCMS 17.4</title><link href="/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/" rel="alternate"/><published>2026-12-10T12:40:00+02:00</published><updated>2026-12-10T12:40:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-10:/blog/kiwi-tcms-team/2026/12/10/kiwi-tcms-174/</id><summary type="html">&lt;p&gt;Dear testers, we're happy to announce Kiwi TCMS version 17.4!&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;This is a minor version release which includes security related updates,
 improvements, API changes and internal refactoring.&lt;/p&gt;
@@ -10700,39 +10854,4 @@ and an awesome open source hacker;&lt;/li&gt;
 &lt;li&gt;&lt;a class="reference external" href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-</content><category term="misc"/><category term="releases"/></entry><entry><title>New versions of automation frameworks plugins</title><link href="/blog/kiwi-tcms-team/2021/12/14/new-versions-of-automation-frameworks-plugins/" rel="alternate"/><published>2021-12-14T13:00:00+02:00</published><updated>2021-12-14T13:00:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2021-12-14:/blog/kiwi-tcms-team/2021/12/14/new-versions-of-automation-frameworks-plugins/</id><summary type="html">&lt;p&gt;Kiwi TCMS is pleased to announce new versions of our plugins for different
-test automation frameworks:&lt;/p&gt;
-&lt;ul class="simple"&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/tap-plugin"&gt;tap-plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/junit.xml-plugin"&gt;junit.xml-plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/junit-plugin/"&gt;JUnit 5 plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/robotframework-plugin"&gt;Robot Framework plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/django-plugin"&gt;Django test runner plugin&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The new versions are future compatible with upcoming Kiwi TCMS v11 and also with existing
-Kiwi TCMS v10.x installations. Check-out …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Kiwi TCMS is pleased to announce new versions of our plugins for different
-test automation frameworks:&lt;/p&gt;
-&lt;ul class="simple"&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/tap-plugin"&gt;tap-plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/junit.xml-plugin"&gt;junit.xml-plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/junit-plugin/"&gt;JUnit 5 plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/robotframework-plugin"&gt;Robot Framework plugin&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/django-plugin"&gt;Django test runner plugin&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The new versions are future compatible with upcoming Kiwi TCMS v11 and also with existing
-Kiwi TCMS v10.x installations. Check-out the pages above for individual instructions.&lt;/p&gt;
-&lt;p&gt;Happy testing!&lt;/p&gt;
-&lt;p&gt;---&lt;/p&gt;
-&lt;p&gt;If you like what we're doing and how Kiwi TCMS supports various communities
-please help us!&lt;/p&gt;
-&lt;ul class="simple"&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/stargazers"&gt;Give ⭐ on GitHub&lt;/a&gt;;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://gitlab.com/gitlab-org/gitlab/-/issues/334558"&gt;Give 👍 on GitLab&lt;/a&gt;;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://opencollective.com/kiwitcms/donate"&gt;Donate via Open Collective&lt;/a&gt; as low as 1 EUR;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;amp;id=c970a37581"&gt;Join our newsletter&lt;/a&gt;
-and follow all project news;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://kiwitcms.readthedocs.io/en/latest/contribution.html"&gt;Become a contributor&lt;/a&gt;
-and an awesome open source hacker;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
-&lt;/ul&gt;
 </content><category term="misc"/><category term="releases"/></entry></feed>
