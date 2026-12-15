@@ -96,6 +96,130 @@
 
     <article class="blog-list">
         <div class="header">
+            <a href="/blog/kiwi-tcms-team/2026/12/15/feature-spotlight-stable-test-identifiers-with-testcase/" rel="bookmark" title="Permalink to Feature spotlight: Stable test identifiers with @TestCase">
+                <h1 class="top-header">Feature spotlight: Stable test identifiers with @TestCase</h1>
+            </a>
+
+            <p class="post-meta">Posted by
+                    <a href="/blog/kiwi-tcms-team/">Kiwi TCMS Team</a>
+                on Tue 15 December 2026
+            </p>
+        </div>
+
+        <div class="content">
+            <p><img alt="Stable test suite identifiers" src="/images/features/testcase-decorator/banner.png" title="Stable test suite identifiers with @TestCase"></p>
+<p><a href="https://kiwitcms.readthedocs.io/en/latest/plugins/automation-frameworks.html">Automation Frameworks plugins</a>
+for Kiwi TCMS collect every result they see and record it as a <code>TestExecution</code>
+inside the database! This needs a <code>TestCase</code> record as well.
+Historically such a record was identified by its <strong>summary</strong> which for most
+test automation frameworks is the function name or method name!
+This convention works until:</p>
+<ul>
+<li>somebody renames a test, either through refactoring, moving files around and/or
+  porting the entire test suite to a different framework</li>
+<li>AI test agents rewrite test function names, e.g. through agentic self-healing or
+  updating assetions + names to match new behavior</li>
+</ul>
+<p>Starting with <strong>tcms-api 17.3</strong> test suite authors can declare the identity
+explicitly with the <code>@TestCase</code> decorator. The pytest and Django plugins have
+been updated to pass the decorated test function through, so the decorator works
+without any extra configuration.</p>
+<h2>One decorator, stable identity</h2>
+<p>The decorator lives in <code>tcms_api.plugin_helpers</code> and attaches
+<a href="https://kiwitcms.readthedocs.io/en/latest/db.html#test-cases-model-diagram">TestCase model</a>
+fields to a test function or test method:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">tcms_api.plugin_helpers</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="n">TestCase</span>
+
+<span class="nd">@TestCase</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_coupon_guest</span><span class="p">():</span>
+<span class="w">    </span><span class="o">...</span>
+</code></pre></div>
+
+<p>The keyword arguments are ordinary <code>tcms.testcases.models.TestCase</code> fields.
+In this example the plugin looks up TestCase with PK <strong>45</strong> and reports the
+result against it, no matter what the test function is called. Rename
+<code>test_coupon_guest</code> and the execution history stays on <code>TC-45</code>.</p>
+<h2>How the lookup works</h2>
+<p>When a plugin calls <code>Backend.test_case_get_or_create()</code> with a decorated
+callable, the fields attached by the decorator become the filter query:</p>
+<ul>
+<li><code>@TestCase(id=45)</code> searches for <code>{"id": 45}</code>;</li>
+<li><code>@TestCase(id=45, summary="...")</code> searches using both values;</li>
+<li>when no decorator is present, the old lookup by summary and current product
+  is used, so existing plugins behave exactly as before.</li>
+</ul>
+<p>A summary supplied by the decorator is authoritative and is used when a new
+TestCase has to be created. It is never overwritten by the test function
+doc-string. On creation the plugin fills in the usual defaults - category,
+priority, case status, notes and <code>is_automated</code> - then forwards every decorator
+field to <code>TestCase.create()</code>. The <code>id</code>/<code>pk</code> keys are lookup-only and are not
+sent to the create API.</p>
+<p><strong>Tip:</strong> keep the lookup to immutable fields. <code>id</code> is the safest choice because
+it never changes. Any field you add to the decorator, including <code>summary</code>,
+becomes part of the identity - so changing that field later also changes which
+record the plugin finds.</p>
+<h2>Example with pytest</h2>
+<p>Install the updated plugin:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">&quot;kiwitcms-pytest-plugin&gt;=17.3&quot;</span>
+</code></pre></div>
+
+<p>Then instrument your test suite like so:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">tcms_api.plugin_helpers</span> <span class="kn">import</span> <span class="n">TestCase</span>
+
+<span class="nd">@TestCase</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">test_coupon_guest</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">apply_coupon</span><span class="p">(</span><span class="s2">&quot;GUEST-10&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">10</span>
+
+<span class="nd">@TestCase</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">46</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">test_coupon_guest_expired</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">apply_coupon</span><span class="p">(</span><span class="s2">&quot;GUEST-10&quot;</span><span class="p">,</span> <span class="n">expired</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Run the suite the usual way:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nv">TCMS_PRODUCT</span><span class="o">=</span><span class="s2">&quot;My Product&quot;</span><span class="w"> </span><span class="nv">TCMS_PRODUCT_VERSION</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>pytest<span class="w"> </span>-p<span class="w"> </span>tcms_pytest_plugin<span class="w"> </span>--kiwitcms
+</code></pre></div>
+
+<p>Tests without a decorator continue to be identified by their summary. The
+plugin no longer overwrites an explicit <code>@TestCase(text=...)</code> or existing <code>TestCase.text</code>
+values with the function doc-string. A doc-string value will be used only when
+no <code>text=</code> is specified as a decorator field or the existing test case text in the database
+is empty!</p>
+<h2>Example with Django test runner</h2>
+<p>Install the updated plugin:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">&quot;kiwitcms-django-plugin&gt;=17.3&quot;</span>
+</code></pre></div>
+
+<p>The Django test runner accepts the same decorator on test methods:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tcms_api.plugin_helpers</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="n">TestCase</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CouponTests</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="nd">@TestCase</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+<span class="w">    </span><span class="k">def</span><span class="w"> </span><span class="nf">test_coupon_guest</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">apply_coupon</span><span class="p">(</span><span class="s2">&quot;GUEST-10&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+</code></pre></div>
+
+<p>With <code>TEST_RUNNER = "tcms_django_plugin.TestRunner"</code> in <code>settings.py</code>, execute</p>
+<div class="highlight"><pre><span></span><code>./manage.py<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
+
+<p>The decorated method is passed down from <code>startTest()</code> to <code>test_case_get_or_create()</code>
+and resolves to the same TestCase every time.</p>
+<p>Happy Testing!</p>
+<hr>
+<p>If you like what we're doing and how Kiwi TCMS supports various communities
+please help us!</p>
+<ul>
+<li><a href="https://github.com/kiwitcms/kiwitcms/stargazers">Give ⭐ on GitHub</a>;</li>
+<li><a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;id=c970a37581">Join our newsletter</a>
+  and follow all project news;</li>
+<li><a href="/#subscriptions">Become a subscriber</a> and help us sustain development</li>
+<li><a href="/partners/">Become a reseller</a> and help us serve your community</li>
+</ul>
+        </div>
+    </article>
+    <article class="blog-list">
+        <div class="header">
             <a href="/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/" rel="bookmark" title="Permalink to Feature spotlight: Token authentication for API requests">
                 <h1 class="top-header">Feature spotlight: Token authentication for API requests</h1>
             </a>
@@ -2442,55 +2566,6 @@ and follow all news;</li>
 </ul>
 </div>
 
-        </div>
-    </article>
-    <article class="blog-list">
-        <div class="header">
-            <a href="/blog/kiwi-tcms-team/2026/09/11/raw-data-access-for-kiwi-tcms-private-tenant/" rel="bookmark" title="Permalink to Raw data access for Kiwi TCMS Private Tenant">
-                <h1 class="top-header">Raw data access for Kiwi TCMS Private Tenant</h1>
-            </a>
-
-            <p class="post-meta">Posted by
-                    <a href="/blog/kiwi-tcms-team/">Kiwi TCMS Team</a>
-                on Fri 11 September 2026
-            </p>
-        </div>
-
-        <div class="content">
-            <p><img alt="header image" src="/images/banners/encrypted_export.png"></p>
-<p>We are happy to announce that newly purchased
-<a href="/blog/kiwi-tcms-team/2025/08/20/private-tenant-subscription-explained/">Private Tenant</a>
-subscriptions will include raw data access as we work towards removing
-vendor lock-in for our SaaS customers!</p>
-<h3>What's new</h3>
-<ul>
-<li>Database export in SQL format suitable for the Postgres database engine</li>
-<li>All attachments uploaded to a private tenant namespace will be included</li>
-<li>Multiple storage region/vendor options available subject to technical compatibility</li>
-<li>All data is stored encrypted and may be downloaded using a popular open source tool</li>
-</ul>
-<h3>Limitations</h3>
-<ul>
-<li>Export frequency: 1/day</li>
-<li>Exports in storage: last 3 days (rolling)</li>
-<li>Retention period: 7 days (rolling)</li>
-<li>Existing subscriptions may upgrade if they wish to unlock this service</li>
-</ul>
-<p>IMPORTANT: Due to technical and security considerations we cannot provide
-real-time access to the underlying database cluster at the moment but we are working in that direction!
-We are also researching the technicalities behind enabling <em>Bring Your Own Storage</em> for
-file uploads!</p>
-<p>You can find the <em>Private Tenant</em> subscription in the
-<a href="/#subscriptions"><em>Subscriptions</em></a> section on our main page!</p>
-<hr>
-<p>Thank you for using Kiwi TCMS. If you like what we're doing please help us grow:</p>
-<ul>
-<li><a href="https://github.com/kiwitcms/kiwitcms/stargazers">Give ⭐ on GitHub</a>;</li>
-<li><a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;id=c970a37581">Join our newsletter</a>
-  and follow all news;</li>
-<li><a href="/#subscriptions">Become a subscriber</a> and help us sustain development;</li>
-<li><a href="/partners/">Become a reseller</a> and help us serve your community</li>
-</ul>
         </div>
     </article>
 

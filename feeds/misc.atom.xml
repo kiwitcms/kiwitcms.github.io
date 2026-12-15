@@ -1,5 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Kiwi TCMS - misc</title><link href="/" rel="alternate"/><link href="/feeds/misc.atom.xml" rel="self"/><id>/</id><updated>2026-12-14T10:25:00+02:00</updated><entry><title>Feature spotlight: Token authentication for API requests</title><link href="/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/" rel="alternate"/><published>2026-12-14T10:25:00+02:00</published><updated>2026-12-14T10:25:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-14:/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/</id><summary type="html">&lt;p&gt;&lt;img alt="Token authentication for API requests banner" src="/images/features/api-token-auth/banner.png" title="Token authentication for API requests banner"&gt;&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Kiwi TCMS - misc</title><link href="/" rel="alternate"/><link href="/feeds/misc.atom.xml" rel="self"/><id>/</id><updated>2026-12-15T17:15:00+02:00</updated><entry><title>Feature spotlight: Stable test identifiers with @TestCase</title><link href="/blog/kiwi-tcms-team/2026/12/15/feature-spotlight-stable-test-identifiers-with-testcase/" rel="alternate"/><published>2026-12-15T17:15:00+02:00</published><updated>2026-12-15T17:15:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-15:/blog/kiwi-tcms-team/2026/12/15/feature-spotlight-stable-test-identifiers-with-testcase/</id><summary type="html">&lt;p&gt;&lt;img alt="Stable test suite identifiers" src="/images/features/testcase-decorator/banner.png" title="Stable test suite identifiers with @TestCase"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://kiwitcms.readthedocs.io/en/latest/plugins/automation-frameworks.html"&gt;Automation Frameworks plugins&lt;/a&gt;
+for Kiwi TCMS collect every result they see and record it as a &lt;code&gt;TestExecution&lt;/code&gt;
+inside the database! This needs a &lt;code&gt;TestCase&lt;/code&gt; record as well.
+Historically such a record was identified by its &lt;strong&gt;summary&lt;/strong&gt; which for most
+test automation frameworks is the function name or method name!
+This …&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;img alt="Stable test suite identifiers" src="/images/features/testcase-decorator/banner.png" title="Stable test suite identifiers with @TestCase"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://kiwitcms.readthedocs.io/en/latest/plugins/automation-frameworks.html"&gt;Automation Frameworks plugins&lt;/a&gt;
+for Kiwi TCMS collect every result they see and record it as a &lt;code&gt;TestExecution&lt;/code&gt;
+inside the database! This needs a &lt;code&gt;TestCase&lt;/code&gt; record as well.
+Historically such a record was identified by its &lt;strong&gt;summary&lt;/strong&gt; which for most
+test automation frameworks is the function name or method name!
+This convention works until:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;somebody renames a test, either through refactoring, moving files around and/or
+  porting the entire test suite to a different framework&lt;/li&gt;
+&lt;li&gt;AI test agents rewrite test function names, e.g. through agentic self-healing or
+  updating assetions + names to match new behavior&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Starting with &lt;strong&gt;tcms-api 17.3&lt;/strong&gt; test suite authors can declare the identity
+explicitly with the &lt;code&gt;@TestCase&lt;/code&gt; decorator. The pytest and Django plugins have
+been updated to pass the decorated test function through, so the decorator works
+without any extra configuration.&lt;/p&gt;
+&lt;h2&gt;One decorator, stable identity&lt;/h2&gt;
+&lt;p&gt;The decorator lives in &lt;code&gt;tcms_api.plugin_helpers&lt;/code&gt; and attaches
+&lt;a href="https://kiwitcms.readthedocs.io/en/latest/db.html#test-cases-model-diagram"&gt;TestCase model&lt;/a&gt;
+fields to a test function or test method:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;tcms_api.plugin_helpers&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;TestCase&lt;/span&gt;
+
+&lt;span class="nd"&gt;@TestCase&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;45&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;test_coupon_guest&lt;/span&gt;&lt;span class="p"&gt;():&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="o"&gt;...&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The keyword arguments are ordinary &lt;code&gt;tcms.testcases.models.TestCase&lt;/code&gt; fields.
+In this example the plugin looks up TestCase with PK &lt;strong&gt;45&lt;/strong&gt; and reports the
+result against it, no matter what the test function is called. Rename
+&lt;code&gt;test_coupon_guest&lt;/code&gt; and the execution history stays on &lt;code&gt;TC-45&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;How the lookup works&lt;/h2&gt;
+&lt;p&gt;When a plugin calls &lt;code&gt;Backend.test_case_get_or_create()&lt;/code&gt; with a decorated
+callable, the fields attached by the decorator become the filter query:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@TestCase(id=45)&lt;/code&gt; searches for &lt;code&gt;{"id": 45}&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;@TestCase(id=45, summary="...")&lt;/code&gt; searches using both values;&lt;/li&gt;
+&lt;li&gt;when no decorator is present, the old lookup by summary and current product
+  is used, so existing plugins behave exactly as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A summary supplied by the decorator is authoritative and is used when a new
+TestCase has to be created. It is never overwritten by the test function
+doc-string. On creation the plugin fills in the usual defaults - category,
+priority, case status, notes and &lt;code&gt;is_automated&lt;/code&gt; - then forwards every decorator
+field to &lt;code&gt;TestCase.create()&lt;/code&gt;. The &lt;code&gt;id&lt;/code&gt;/&lt;code&gt;pk&lt;/code&gt; keys are lookup-only and are not
+sent to the create API.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tip:&lt;/strong&gt; keep the lookup to immutable fields. &lt;code&gt;id&lt;/code&gt; is the safest choice because
+it never changes. Any field you add to the decorator, including &lt;code&gt;summary&lt;/code&gt;,
+becomes part of the identity - so changing that field later also changes which
+record the plugin finds.&lt;/p&gt;
+&lt;h2&gt;Example with pytest&lt;/h2&gt;
+&lt;p&gt;Install the updated plugin:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;--upgrade&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;kiwitcms-pytest-plugin&amp;gt;=17.3&amp;quot;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Then instrument your test suite like so:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;tcms_api.plugin_helpers&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;TestCase&lt;/span&gt;
+
+&lt;span class="nd"&gt;@TestCase&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;45&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;test_coupon_guest&lt;/span&gt;&lt;span class="p"&gt;():&lt;/span&gt;
+    &lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="n"&gt;apply_coupon&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;GUEST-10&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
+
+&lt;span class="nd"&gt;@TestCase&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;46&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;test_coupon_guest_expired&lt;/span&gt;&lt;span class="p"&gt;():&lt;/span&gt;
+    &lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="ow"&gt;not&lt;/span&gt; &lt;span class="n"&gt;apply_coupon&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;GUEST-10&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;expired&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="kc"&gt;True&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Run the suite the usual way:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;TCMS_PRODUCT&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;My Product&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;TCMS_PRODUCT_VERSION&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;rev-parse&lt;span class="w"&gt; &lt;/span&gt;HEAD&lt;span class="k"&gt;)&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;pytest&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;tcms_pytest_plugin&lt;span class="w"&gt; &lt;/span&gt;--kiwitcms
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Tests without a decorator continue to be identified by their summary. The
+plugin no longer overwrites an explicit &lt;code&gt;@TestCase(text=...)&lt;/code&gt; or existing &lt;code&gt;TestCase.text&lt;/code&gt;
+values with the function doc-string. A doc-string value will be used only when
+no &lt;code&gt;text=&lt;/code&gt; is specified as a decorator field or the existing test case text in the database
+is empty!&lt;/p&gt;
+&lt;h2&gt;Example with Django test runner&lt;/h2&gt;
+&lt;p&gt;Install the updated plugin:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;--upgrade&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;kiwitcms-django-plugin&amp;gt;=17.3&amp;quot;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The Django test runner accepts the same decorator on test methods:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;unittest&lt;/span&gt;
+&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;tcms_api.plugin_helpers&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;TestCase&lt;/span&gt;
+
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;CouponTests&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;unittest&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;TestCase&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nd"&gt;@TestCase&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;45&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;test_coupon_guest&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;assertEqual&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;apply_coupon&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;GUEST-10&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;),&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;10&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;With &lt;code&gt;TEST_RUNNER = "tcms_django_plugin.TestRunner"&lt;/code&gt; in &lt;code&gt;settings.py&lt;/code&gt;, execute&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./manage.py&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;test&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The decorated method is passed down from &lt;code&gt;startTest()&lt;/code&gt; to &lt;code&gt;test_case_get_or_create()&lt;/code&gt;
+and resolves to the same TestCase every time.&lt;/p&gt;
+&lt;p&gt;Happy Testing!&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;If you like what we're doing and how Kiwi TCMS supports various communities
+please help us!&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/kiwitcms/kiwitcms/stargazers"&gt;Give ⭐ on GitHub&lt;/a&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;amp;id=c970a37581"&gt;Join our newsletter&lt;/a&gt;
+  and follow all project news;&lt;/li&gt;
+&lt;li&gt;&lt;a href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
+&lt;li&gt;&lt;a href="/partners/"&gt;Become a reseller&lt;/a&gt; and help us serve your community&lt;/li&gt;
+&lt;/ul&gt;</content><category term="misc"/><category term="features"/></entry><entry><title>Feature spotlight: Token authentication for API requests</title><link href="/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/" rel="alternate"/><published>2026-12-14T10:25:00+02:00</published><updated>2026-12-14T10:25:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2026-12-14:/blog/kiwi-tcms-team/2026/12/14/feature-spotlight-token-authentication-for-api-requests/</id><summary type="html">&lt;p&gt;&lt;img alt="Token authentication for API requests banner" src="/images/features/api-token-auth/banner.png" title="Token authentication for API requests banner"&gt;&lt;/p&gt;
 &lt;p&gt;Kiwi TCMS has been exposing its rich API over XML-RPC and JSON-RPC protocols
 for a long time, however authentication was limited to a username/password
 combination. These are either personal or at the very best a shared
@@ -10790,68 +10904,4 @@ please help us!&lt;/p&gt;
   and follow all project news;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://kiwitcms.readthedocs.io/en/latest/contribution.html"&gt;Become a contributor&lt;/a&gt; and an awesome open source hacker;&lt;/li&gt;
 &lt;li&gt;&lt;a href="/#subscriptions"&gt;Become a customer&lt;/a&gt; and we'll share our profits with the community&lt;/li&gt;
-&lt;/ul&gt;</content><category term="misc"/><category term="features"/></entry><entry><title>Kiwi TCMS Enterprise 10.5.1</title><link href="/blog/kiwi-tcms-team/2022/01/06/kiwi-tcms-enterprise-1051/" rel="alternate"/><published>2022-01-06T13:45:00+02:00</published><updated>2022-01-06T13:45:00+02:00</updated><author><name>Kiwi TCMS Team</name></author><id>tag:None,2022-01-06:/blog/kiwi-tcms-team/2022/01/06/kiwi-tcms-enterprise-1051/</id><summary type="html">&lt;p&gt;We're happy to announce Kiwi TCMS Enterprise version 10.5.1!&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt;
-this is a small release which contains minor improvements and bug-fixes.&lt;/p&gt;
-&lt;p&gt;You can explore everything at
-&lt;a class="reference external" href="https://public.tenant.kiwitcms.org/"&gt;https://public.tenant.kiwitcms.org&lt;/a&gt;!&lt;/p&gt;
-&lt;div class="section" id="kiwi-tcms-enterprise-v10-5-1-mt"&gt;
-&lt;h2&gt;Kiwi TCMS Enterprise v10.5.1-mt&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p class="first"&gt;Based on Kiwi TCMS v10.5&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p class="first"&gt;Update django-python3-ldap from 0.13 …&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</summary><content type="html">&lt;p&gt;We're happy to announce Kiwi TCMS Enterprise version 10.5.1!&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt;
-this is a small release which contains minor improvements and bug-fixes.&lt;/p&gt;
-&lt;p&gt;You can explore everything at
-&lt;a class="reference external" href="https://public.tenant.kiwitcms.org/"&gt;https://public.tenant.kiwitcms.org&lt;/a&gt;!&lt;/p&gt;
-&lt;div class="section" id="kiwi-tcms-enterprise-v10-5-1-mt"&gt;
-&lt;h2&gt;Kiwi TCMS Enterprise v10.5.1-mt&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;p class="first"&gt;Based on Kiwi TCMS v10.5&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p class="first"&gt;Update django-python3-ldap from 0.13.0 to 0.13.1&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;p class="first"&gt;Update kiwitcms-github-app from 1.3.1 to 1.3.2&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Private images:&lt;/p&gt;
-&lt;pre class="literal-block"&gt;
-hub.kiwitcms.eu/kiwitcms/enterprise         10.5.1-mt       c4d745bd914c   806MB
-&lt;/pre&gt;
-&lt;/blockquote&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;IMPORTANT:&lt;/strong&gt; version tagged and Enterprise
-&lt;a class="reference external" href="/containers/"&gt;container&lt;/a&gt; images are available only to
-&lt;a class="reference external" href="/#subscriptions"&gt;subscribers&lt;/a&gt;!&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="section" id="how-to-upgrade"&gt;
-&lt;h2&gt;How to upgrade&lt;/h2&gt;
-&lt;p&gt;&lt;a class="reference external" href="/blog/atodorov/2018/07/30/how-to-backup-docker-volumes-for-kiwi-tcms/"&gt;Backup&lt;/a&gt; first!
-Then execute the commands:&lt;/p&gt;
-&lt;pre class="literal-block"&gt;
-cd path/containing/docker-compose/
-docker-compose down
-docker-compose pull
-docker-compose up -d
-docker exec -it kiwi_web /Kiwi/manage.py migrate
-&lt;/pre&gt;
-&lt;p&gt;Refer to
-&lt;a class="reference external" href="https://kiwitcms.readthedocs.io/en/latest/installing_docker.html#upgrading"&gt;our documentation&lt;/a&gt;
-for more details!&lt;/p&gt;
-&lt;p&gt;Happy testing!&lt;/p&gt;
-&lt;p&gt;---&lt;/p&gt;
-&lt;p&gt;If you like what we're doing and how Kiwi TCMS supports various communities
-please help us!&lt;/p&gt;
-&lt;ul class="simple"&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://github.com/kiwitcms/kiwitcms/stargazers"&gt;Give ⭐ on GitHub&lt;/a&gt;;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://gitlab.com/gitlab-org/gitlab/-/issues/334558"&gt;Give 👍 on GitLab&lt;/a&gt;;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://opencollective.com/kiwitcms/donate"&gt;Donate via Open Collective&lt;/a&gt; as low as 1 EUR;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://kiwitcms.us17.list-manage.com/subscribe?u=9b57a21155a3b7c655ae8f922&amp;amp;id=c970a37581"&gt;Join our newsletter&lt;/a&gt;
-and follow all project news;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="https://kiwitcms.readthedocs.io/en/latest/contribution.html"&gt;Become a contributor&lt;/a&gt;
-and an awesome open source hacker;&lt;/li&gt;
-&lt;li&gt;&lt;a class="reference external" href="/#subscriptions"&gt;Become a subscriber&lt;/a&gt; and help us sustain development&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;
-</content><category term="misc"/><category term="releases"/></entry></feed>
+&lt;/ul&gt;</content><category term="misc"/><category term="features"/></entry></feed>
